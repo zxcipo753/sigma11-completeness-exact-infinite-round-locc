@@ -1,0 +1,2258 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.28in,textheight=9.04in,headheight=15pt,headsep=16pt,footskip=27pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{25,60,84}
+\definecolor{citeink}{RGB}{15,89,87}
+\usepackage[unicode,colorlinks,linkcolor=ink,citecolor=citeink,urlcolor=citeink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Sigma-1-1 completeness of exact infinite-round LOCC and depth beyond every hyperarithmetic bound},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Quantum information and computability theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Exact infinite-round LOCC}
+\fancyhead[R]{\small\color{ink}Qian Peng and Peiwei Wu}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.25em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Pw}{\mathbb P}
+\newcommand{\an}{\Sigma^1_1}
+\newcommand{\coan}{\Pi^1_1}
+\newcommand{\Hyp}{\mathrm{HYP}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rv}{\mathcal R}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{doi:\nolinkurl{#1}}}}
+\newcommand{\hexpaper}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\cfpaper}[1]{\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/master/papers/#1}{Manuscript and source}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\newcommand{\prop}[1]{Proposition~\ref{#1}}
+\newcommand{\eq}[1]{\eqref{#1}}
+\title{\vspace{-1.5em}\color{ink}\LARGE\bfseries
+  $\boldsymbol{\Sigma^1_1}$-completeness of exact infinite-round LOCC\\[3pt]
+  and depth beyond every hyperarithmetic bound}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
+\enspace and\enspace Peiwei Wu}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Exact membership in LOCC (local operations and classical communication) is lightface $\an$-complete for real rational bipartite channels in fixed dimensions, even among channels approximable but never exactly implementable in finite depth.
+This holds both for almost sure termination and for convergence of local readouts on a single growing protocol. The channels that admit convergence but exclude almost sure termination form a complete set for differences of two lightface analytic sets. These classifications extend to measurements with a public answer. The two models differ even on two-qubit channels over $\Q(i)$.
+We encode a tree on the natural numbers by forcing a positive conditional mean at each choice. We recover a branch even when the event of following it forever has probability zero.
+In the first reduction, a single protocol achieves normalized Choi trace errors $2^{-j}$ within hyperarithmetic depth bounds exactly when the tree has a hyperarithmetic branch. Existence of such a schedule is $\coan$-complete even under the promise of almost sure termination. One channel admits almost sure termination but defeats every hyperarithmetic schedule, although independent approximation has a computable depth bound.
+For stopping depth $T$, finiteness of $\E\exp(cT^\theta)$ for some $c>0$ gives distinct channel classes of the same $\Sigma^0_2$-complete degree for all rational $0<\theta\le1$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose that a finite description of a bipartite channel comes with two guarantees.
+For each accuracy a finite protocol using local operations and classical communication (LOCC) approximates the channel.
+No finite round bound suffices for exact implementation.
+Can the parties settle on one protocol, knowing that they will finish with probability one?
+Can they at least agree on successive operations whose local readouts converge to the desired channel?
+
+The distinction matters even when the parties have unlimited classical communication and the channel is separable.
+For example, a protocol chosen to attain a smaller error may have to change its very first measurement.
+The issue is also specific to a map on all inputs.
+With no varying input, every separable output state can be prepared by finite public mixing.
+For a specified pair of bipartite pure states, Nielsen's majorization criterion decides deterministic conversion \cite{Nielsen}.
+Here the channel must act correctly on arbitrary inputs, including inputs entangled with a reference, and any classical records in the output are part of the specification.
+
+The two decisions below have the complexity of asking whether a computable tree on the natural numbers has an infinite path. This goes beyond every level of the arithmetical hierarchy. Adding a bound on how fast a single protocol must converge changes which paths can serve as witnesses.
+
+\subsection{Results}
+
+We use the full diamond norm. A signature fixes the number of laboratories and all local input and output dimensions.
+Inputs are normalized Choi matrices over $\Q(i)$ with their signatures. Protocol parameters may be arbitrary reals.
+A public random seed is free and there is no shared entanglement.
+Write $F_r$ for protocols of depth at most $r$, counting one public split by one laboratory as a step. Put $F=\bigcup_r F_r$ and $C=\overline F$.
+Write $A$ for almost sure termination and $L$ for convergence along one tree, in the senses of \sect{sec:model}.
+Finally $S$ denotes the separable channels.
+All reductions are total computable many-one reductions on finite strings.
+No real parameter enters a reduction.
+
+\begin{theorem}[Exact implementation]\label{thm:main}
+Membership in $A$ and membership in $L$ are both lightface $\an$-complete.
+For some fixed $d$ there is a computable map from indices of primitive recursive trees $T_e\subseteq\N^{<\N}$ to real rational separable channels $\Phi_e$ with local inputs and outputs of dimension $d$ such that
+\begin{equation}\label{eq:main}
+ \Phi_e\in C\setminus F,\qquad
+ T_e\text{ has an infinite branch}
+ \ \Longleftrightarrow\ \Phi_e\in A
+ \ \Longleftrightarrow\ \Phi_e\in L .
+\end{equation}
+On the positive instances a finitely branching protocol suffices.
+On the negative instances even standard Borel outcomes and convergence along a subsequence of common readout depths are excluded.
+\end{theorem}
+
+Thus hardness holds under the two guarantees of the opening question.
+Every convention between these positive and negative models inherits the lower bound. An upper bound for a particular convention requires a description of its witnesses.
+The dimension $d$ comes from a universal interpreter and can be large.
+
+Although the two decisions agree on the image of this reduction, $A\subsetneq L$. In \sect{sec:gap} we exhibit a two-qubit channel over $\Q(i)$ and a real rational example with one input qubit and three output levels per party. In each case a single protocol converges geometrically but no protocol can stop almost surely. A positive fraction of the Choi experiment approaches a pair of zero reference probabilities. Every product decomposition of the channel requires these zeros to occur together, something a single local step cannot achieve for the first time.
+For both models a finite seed and a uniform bound on the number of outcomes per split suffice for membership (\prop{prop:arity}).
+
+There is a loss of effectivity on a \emph{single positive instance}.
+Write $J_\Phi$ for the normalized Choi matrix of $\Phi$. A process $\mathcal P$ specifies all its splits and a potential local readout at every depth.
+Let $J_n(\mathcal P)$ be the mean product output if we read at depth $n$.
+Only the bounding function in the next statement is subject to an effectiveness restriction.
+
+\begin{theorem}[Depth on one protocol]\label{thm:rate}
+There is a real rational separable channel $\Phi_*\in A\setminus F$ at the signature of \thm{thm:main} such that
+\begin{equation}\label{eq:quant}
+ \forall r\in\Hyp\quad \forall\mathcal P\quad
+ \nexists\, d_1<d_2<\cdots\quad
+ \forall j\ge1\quad
+ \begin{cases}
+ d_j\le r(j),\\
+ \|J_{d_j}(\mathcal P)-J_{\Phi_*}\|_1\le 2^{-j}.
+ \end{cases}
+\end{equation}
+Here $\Hyp$ consists of total hyperarithmetic functions from positive integers to natural numbers. Such functions are computable from iterations of the Turing jump along computable well-orders.
+More generally, deciding whether \emph{some} process admits such depths under \emph{some} hyperarithmetic bound is lightface $\coan$-complete, even under the promise $A\setminus F$ at that signature.
+Both assertions hold also for diamond error. Independent finite protocols for successive accuracies have a computable depth bound uniform over $C$.
+\end{theorem}
+
+Every almost surely terminating realization of $\Phi_*$ has infinite mean depth and lacks a hyperarithmetic tail bound.
+The proof uses a finite decision test that asks for several accuracies on the \emph{same} tree. Compactness turns success at all finite tests for a fixed schedule into one process. On the reduction family, from the existence of a schedule computable relative to an oracle we deduce the existence of a bound, computable relative to the same oracle, on some branch. The key is to recognize a crossing by a later change of tag, using only strict inequalities. A recursive tree with paths but no hyperarithmetic path supplies $\Phi_*$.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}
+\toprule
+Requirement on the channel & Decision problem & Proof\\
+\midrule
+$F_r$ with $r$ given, or $S$ & decidable & \sect{sec:model}\\
+$F$ & $\Sigma^0_1$-complete & \sect{sec:closure}\\
+Some finite exponential moment & $\Sigma^0_2$-complete & \sect{sec:cost}\\
+Finite expected depth & $\Sigma^0_2$-complete & \sect{sec:cost}\\
+Computable tail bound & $\Sigma^0_3$-complete & \sect{sec:cost}\\
+Computable finite-list presentation in $A$ & $\Sigma^0_3$-complete & \sect{sec:cost}\\
+$A$, or separately $L$ & $\an$-complete & Sections~\ref{sec:model}--\ref{sec:channel}\\
+$L\setminus A$ & $D_2(\an)$-complete & \sect{sec:difference}\\
+Hyperarithmetic readout schedule & $\coan$-complete & \sect{sec:rate}\\
+$C$ & $\Pi^0_1$-complete & Sections~\ref{sec:closure} and \ref{sec:distance}\\
+\bottomrule
+\end{tabular*}
+\caption{Membership on finite descriptions. Each cost condition asks for the existence of an exact almost surely terminating realization. The schedule row allows arbitrary local data and requires convergence on one tree. Only the presentation row requires computable local data.}
+\label{tab:degrees}
+\end{table}
+
+For the stopping problem we can strengthen the promise. In \thm{thm:diff} a second reduction gives a convergent protocol for every tree, while almost sure termination still requires a branch. By pairing the two reductions we classify the difference $L\setminus A$. The main decision and depth results, including the difference classification, also hold for measurements with a public classical answer (\sect{sec:classical}).
+
+Table~\ref{tab:degrees} gives the surrounding decision problems. The inclusions are
+\[
+ F\subsetneq A\subsetneq L\subsetneq C\subsetneq S .
+\]
+Finite mean and finite exponential moment define different sets of the same decision degree. For stopping depth $T$, \sect{sec:moments} distinguishes all rational exponents $0<\theta\le1$ for finiteness of $\E\exp(cT^\theta)$ at some $c>0$. One channel admits all polynomial moments in a single realization and no exponential moment in any realization. Another admits an exponential moment but has no computable finite-list presentation (\prop{prop:present}).
+For each rational $0<a<2$, both equality to $a$ and comparison from below ($\le a$) for distance to $C$ are $\Pi^0_1$-complete, even at dimensions fixed for $a$.
+The threshold construction uses entangled outputs. Distance itself is computable, so a computable positive separation from a threshold changes the decision problem.
+
+\subsection{Relation to previous work}
+
+\paragraph{Operational definitions.}
+The effective membership question is formulated in Open Quantum Problems E4 \cite{E4}.
+Chitambar, Leung, Man\v{c}inska, Ozols and Winter \cite[Sec.~2.2]{CLMOW} distinguish linked refinements of instruments from arbitrary approximation. We relate our conventions to theirs in \sect{sec:model}.
+Cohen \cite[Thm.~3]{CohenWidth} and Leung, Winter and Yu \cite[Thms.~1 and 4]{LWY} give bounds and decompositions controlling the width of protocols.
+Cohen's bound is the square of the Kraus rank. Our width argument addresses standard Borel histories and alternative truncations. It preserves a sum of readout errors, whereas the deadline test must retain a joint vector of readouts across depths.
+Cohen's repeating two-qubit protocol \cite[Sec.~III]{CohenRepeat} has unbounded depth but stops almost surely. Our two-qubit example excludes even this form of termination.
+Necessary conditions for exact channels and for approximation of channels and instruments appear in \cite{CohenExact,CohenApprox}.
+A recent three-party example \cite[Thm.~1]{Limits} separates conversion by linked instruments from conversion in the closure for a pair of pure states. For prescribed channels, \cite[Thm.~1.1]{Fourth} gives low-dimensional examples excluding a single continuing tree, with optimal independent error of order $n^{-4}$ at depth $n$. Our small example separates two kinds of single trees, and the reductions concern exact decision problems on rational input. Verification of a given protocol, as in \cite{Chang}, has a different input.
+
+\paragraph{Finite computation.}
+DFR \cite[Thm.~1 and Cor.~2]{DFRfinite} proves finite-round undecidability and $\Sigma^0_1$-completeness for real algebraic instruments and locally flagged channels in fixed dimensions.
+The nonhalting instances there admit almost surely terminating protocols.
+We use DFR's passive reference marginals, directed incidence graph, variance argument, two auxiliary selectors and prescription of output blocks \cite[Lemmas~3--5 and 7--16]{DFRfinite}.
+We give the arguments needed here in full, including rational Gram factors in place of algebraic square roots in the channel, and a deterministic variant in which halting terminals are deleted.
+The latter requires stability under unrelated approximating trees.
+The finite computation alone cannot separate the two cases in \eq{eq:main} since both outcomes of that computation allow almost sure termination.
+
+\paragraph{Alternating splits.}
+Aumann and Hart \cite[Thms.~4.3 and 4.7, Example~5.5 and Prop.~5.6]{AH} studied almost surely finite hitting, convergence and nonclosed attainability for bi-martingales.
+Related formulations use posterior distributions in private sampling, separately convex hulls and functional rank-one convex hulls.
+Zyskind encodes computation with prescribed terminal laws in finite sampling \cite{Zfinite} and separates exact almost sure sampling from instance-dependent positive error by a fixed automaton construction \cite{Zeventual}.
+See also the results on rank-one convex hulls and rational transition probabilities \cite{Zhull,Zrat}.
+We adapt the exit table, splitting identity and growth potential of \cite[Secs.~3--5]{Zstat}. The quantitative estimate in \eq{eq:growth} follows its Lemma~5.1 with different linear forms.
+We derive a marked test from that construction in \sect{sec:comparison}.
+Our use of this geometry is to force strict positivity of a \emph{conditional mean} at each of infinitely many successive choices, while prescribing a rational channel independently of the choices.
+
+\paragraph{Approximation.}
+DFR \cite[Thm.~1 and Cor.~3]{DFRapprox} already gives stronger round bounds than the elementary one we prove, and an algorithm for approximating diamond distance.
+In the preprint collection maintained by D.~Cifuentes, \cite[Thm.~4.1]{Herald} and \cite[Thm.~1.1]{Diamond} give exact heralded implementation with a depolarizing failure branch and a uniform inverse-linear error bound for independent approximation.
+Exact turn counts on a rational family are computed in \cite[Thm.~7.1]{Turns}.
+A depolarizing failure can lose the input. The exact threshold argument in \sect{sec:threshold} uses equality in a separability bound to recover an \emph{identity} failure channel, so that a new attempt is possible.
+
+\subsection{Why the reduction needs a test for strict positivity}
+
+A branch of a tree on $\N$ may have arbitrarily large entries.
+Encoding an integer by a string of waits followed by an end symbol creates a spurious execution that waits forever before finishing even the first number.
+A geometric chance of stopping at every instruction makes this execution compatible with almost sure termination of the physical protocol.
+Our construction gives each choice a fresh scalar $w\in[0,1]$. An unavoidable test on a side branch forces its initial mean to be positive, with no uniform lower bound.
+If an end has positive weight we can take it. Otherwise the next mean is $2w$, so an end must occur after finitely many waits.
+The output flags force any implementation to enter this computation.
+We recover a sequence of attainable mean configurations, even if the probability that one physical run follows the whole sequence is zero.
+
+\section{Public histories and laws of protocols}\label{sec:model}
+
+For $k$ laboratories let $d_i,e_i$ be the local input and output dimensions, $D=\prod_i d_i$, $E=\prod_i e_i$, and $d=\max_i d_i$.
+We use one unit maximally entangled vector on an input and a passive reference in each laboratory.
+The product of these probes defines $J_\Phi$, ordered by laboratory.
+A valid Choi matrix is positive semidefinite with joint reference reduction $I/D$.
+Validity is decidable. We reject invalid encodings in the membership problems.
+
+\subsection{Reference states and local operations}
+
+A public history includes the initial public seed and all actual public outcomes, even if the protocol later forgets some of them.
+It records in advance which laboratory acts next.
+A private memory or a local random variable need not be revealed.
+A split is a local instrument with a broadcast outcome. Its outcome space and the seed space may be standard Borel, with measurable choices of kernels. Independent public choices can be drawn from the seed or included with an outcome.
+Local initialization and final local processing are free.
+
+\begin{lemma}[Reference description]\label{lem:split}
+On the probes, a public protocol gives a process of reference densities
+$R_n=(R_n^1,\ldots,R_n^k)$ starting at $R_0^i=I/d_i$.
+With $\F_n$ the public past and $I_n$ the next actor, one has
+\begin{equation}\label{eq:mart}
+ R_{n+1}^i=R_n^i\ \text{on }\{I_n\ne i\},\qquad
+ \E[R_{n+1}^i\mid\F_n]=R_n^i .
+\end{equation}
+A local readout at time $n$ gives a product of densities $U_n^i$ on reference and output, with $\Tr_{\rm out} U_n^i=R_n^i$.
+Conversely, these splits and any such readout are implementable.
+\end{lemma}
+
+\begin{proof}
+Conditional on the full public history the state on the probes is product across laboratories, including all local memories.
+This holds initially, and only the acting factor changes on a given outcome.
+Trace preservation after averaging its outcomes fixes its passive marginal in mean.
+This is the split representation of \cite[Lemma~3]{DFRfinite}.
+
+For the converse take $\operatorname{vec}(X)=\sum_{j,l}X_{jl}|j\rangle|l\rangle$ and keep a purification $\operatorname{vec}(\sqrt a)$ of the acting reference $a$.
+For a split $a=\sum_y p_y a_y$ apply to the work register the operators
+\[
+ M_y^{\mathsf T}=\sqrt{p_y}\,(\sqrt a)^+\sqrt{a_y},
+ \qquad
+ \sqrt a\,M_y^{\mathsf T}=\sqrt{p_y}\sqrt{a_y},
+\]
+where $+$ denotes the Moore--Penrose inverse. For $p_y>0$ the range of $a_y$ is contained in that of $a$.
+Thus $\sum_y M_y^*M_y$ is the transpose of the support projection of $a$.
+Complete the instrument on the unused complement, for instance by adding a null outcome.
+For a kernel $\nu(\dd y)$ use the same formula without $\sqrt{p_y}$ as a Kraus density relative to $\nu$.
+The trace against the projection onto $\ker a$ has integral zero and is nonnegative, giving the range inclusion almost everywhere. The completeness calculation uses the integral.
+Finally, purify a desired extension and use the isometry between purifications on the occupied support, followed by a partial trace.
+These choices are Borel by matrix functions on rank strata and basis completion in a fixed coordinate order.
+\end{proof}
+
+Every separately affine function of the references, in particular each product of affine coordinates from distinct laboratories, is a bounded martingale.
+Products within one laboratory need not have this property.
+We use convergence almost surely and in $L^1$, and optional sampling even for a stopping time $\tau$ that can be infinite.
+In this case take the limit at infinity and apply bounded convergence to $\tau\wedge n$.
+A continuous separately convex function gives a submartingale by conditional Jensen. If it is nonnegative and zero at the limit, it vanishes at all finite times.
+These facts also apply to bounded processes in signed affine coordinates satisfying \eq{eq:mart}.
+
+\begin{definition}[Almost sure termination]\label{def:A}
+A channel belongs to $A$ if one protocol has a public stopping time $T$ with $\Pw(T<\infty)=1$ on the probes and
+$\E[\bigotimes_i U_T^i]=J_\Phi$.
+After stopping we repeat the final data without further cost.
+A bound $T\le r$ on every branch gives $F_r$.
+\end{definition}
+
+\begin{definition}[Consistent readouts]\label{def:L}
+A channel belongs to $L$ if one process of splits has a strictly increasing sequence of integer depths $n_j$, common to the entire experiment, for which
+\[
+ J_{n_j}=\E\Big[\bigotimes_i U_{n_j}^i\Big]\longrightarrow J_\Phi
+ \quad\text{in trace norm}.
+\]
+The $U_n^i$ are \emph{alternative truncations}. Reading at $n$ would end the protocol. To continue past $n$, the parties keep the unmeasured work registers and apply the prescribed next split. The readout may depend on the public history at $n$.
+\end{definition}
+
+The Choi and diamond topologies agree in finite dimensions, with explicit inequalities in \sect{sec:distance}.
+For any public event $B$ the probability on an arbitrary input is bounded by $D\Pw(B)$, since its reduced input density satisfies $\sigma\preceq D(I/D)$. This also covers inputs with an outside reference.
+Thus null histories remain null. Truncation of a protocol in $A$ with any valid readout on unfinished histories costs at most $2\Pw(T>n)$ in normalized Choi trace norm.
+Consequently $F\subseteq A\subseteq L\subseteq C\subseteq S$, the last inclusion following from compactness of the separable states.
+
+\subsection{Finite compression}
+
+\begin{proposition}\label{prop:width}
+Membership in $F_r$, uniformly in $r$, and in $S$ is decidable.
+In $F_r$ one may bound each split's arity by $1+d^2+(DE)^2$ and the size of the initial seed by $1+(DE)^2$.
+\end{proposition}
+
+\begin{proof}
+The graph of allowed tuples of references and conditional output matrices at depth zero is compact, being the image of the product extension relation.
+For a fixed next actor preserve in one convex combination the child's active reference and its whole conditional outgoing matrix.
+Their real dimensions sum to at most $d^2+(DE)^2$. Other references stay fixed.
+Induction gives a compact child relation. Carath\'eodory's theorem gives the stated bound, also for a probability integral over the compact fiber.
+The resulting finite mixtures again form a compact relation, as does the finite union over actors.
+At the root only the outgoing matrix needs to be retained. This final convex hull makes $F_r$ convex.
+All constraints are semialgebraic in real and imaginary parts, so quantifier elimination over real closed fields decides membership.
+
+For $S$ take a bounded convex combination of product densities and require the global trace constraint.
+Each product summand, with its scalar absorbed in a factor, represents a product of completely positive maps. Trace preservation is required only of the sum.
+\end{proof}
+
+\subsection{Coding arbitrary public outcomes}
+
+A lightface analytic predicate has an existential function quantifier followed by an arithmetical predicate, which uses only number quantifiers. A real witness can encode a countable family of sequences via pairing.
+For countably branching trees we can thus supply all nodes, actors, probabilities, stopping decisions and matrices by one real, using fast Cauchy names.
+Equations for countable sums of bounded weighted data, termination in probability and convergence of mean outputs are arithmetical in this code.
+The same description with finite child lists covers finite branching.
+A nonatomic first message calls for a different witness.
+
+\begin{lemma}[Path laws]\label{lem:law}
+A single process with standard Borel public outcomes is represented, for all its finite readouts, by a probability law on a fixed compact metrizable product space.
+The laws satisfying the local constraints are weakly closed, and their conditions are arithmetical in a real code.
+Both $A$ and $L$ are lightface analytic.
+\end{lemma}
+
+\begin{proof}
+At time $n$ record $(R_n,I_n,U_n,B_n)$, where $U_n$ lists potential readouts and $B_n$ is a stop bit.
+Use finite closed real boxes containing all matrix coordinates and finite discrete alphabets.
+We may give unused depths arbitrary valid readouts. In the limit model we can leave the stop bit zero.
+Require maximally mixed initial references, density and reduction constraints, the inactive equations of \eq{eq:mart}, and constant padding once stopped.
+These are closed support conditions.
+For each real matrix coordinate and each rational polynomial $p$ in the past through $n$, impose
+\begin{equation}\label{eq:cyl}
+ \int p\,\one_{\{I_n=i\}}\,(R_{n+1}^i-R_n^i)\,\dd\mu=0 .
+\end{equation}
+Discrete indicators are polynomials on the finite alphabets.
+Polynomial density in the continuous functions and uniqueness of finite signed measures give the full conditional equations.
+In particular, the chosen actor and the current readouts are included in the past before the next increment.
+Each integral in \eq{eq:cyl} is continuous in the law. Projecting a protocol to this past preserves the equations by the tower property.
+
+Conversely, disintegrate successively over the recorded finite past.
+Initial nonreference data can be public randomness.
+Given the past, the actor implements the kernel of the \emph{whole next tuple} by \lem{lem:split} and broadcasts it. All other laboratories keep their purifications.
+Exceptional histories have probability zero. This constructs a protocol on the numerical history space without a simultaneous choice of continuations from a family of feasible sets.
+
+For an effective code give the integrals of all rational cylinder polynomials.
+Require rational linearity, normalization and positivity on all polynomials nonnegative on their finite boxes and alphabets.
+The latter domain tests are decidable by real quantifier elimination.
+The resulting functional is bounded by the uniform norm, extends by density and gives a probability measure by the representation theorem for positive functionals.
+Almost sure polynomial equalities are tested by integration of squares. For inequalities integrate their negative parts, using effective uniform polynomial approximations on bounded intervals.
+This encodes all local conditions using only number quantifiers.
+
+For $A$ require $\Pw(B_n=0)\to0$ and convergence of the mean product readout restricted to $\{B_n=1\}$ to $J_\Phi$. For $L$ include the common increasing sequence of readout depths in the code and require convergence there.
+These tests are arithmetical relative to the code. Almost sure termination is an extra limit condition and is not asserted to be weakly closed.
+\end{proof}
+
+\subsection{Removing nonatomic messages}\label{sec:arity}
+
+Do arbitrary outcome spaces enlarge $A$ or $L$? The width bounds of \cite{CohenWidth,LWY} suggest retaining conditional output matrices. For a limit of alternative readouts we need a substitute for a terminal matrix at a leaf.
+
+\begin{proposition}\label{prop:arity}
+In either $A$ or $L$ one can bound the seed size and every split arity by
+$2+d^2+(DE)^2$. In $L$ one can arrange convergence along the full sequence of depths, $J_n\to J_\Phi$.
+\end{proposition}
+
+\begin{proof}
+We prove the assertion for $L$ first. A proof for $A$ preserving almost sure termination is given after \lem{lem:cost}.
+For a reference tuple $a$ let $K(a)$ be the convex hull of all product readouts at $a$.
+The graph of $K$ is compact by finite-dimensional convexification. Moreover $K$ varies continuously in Hausdorff distance. Indeed, any local extension is obtained from the canonical purification by a channel on the work register. Use that same channel at a nearby reference. Trace contraction and uniform continuity of the square root give a uniform perturbation bound, which passes to products and mixtures.
+
+Take a weak subsequential limit of the joint laws of the references and local readouts along successful depths. The first marginal is the law of the almost sure limit $R_\infty$. The extension constraints are closed, and the mean product in the joint limit is $J_\Phi$. Disintegrating the joint limit gives a Borel function $Z(a)\in K(a)$ almost everywhere, the conditional mean product readout. Then
+\[
+ Z_n=\E[Z(R_\infty)\mid\F_n],\qquad
+ \E Z_n=J_\Phi,\qquad
+ \epsilon_n=\dist_1(Z_n,K(R_n))\longrightarrow0
+\]
+almost surely and in mean. Here we use martingale convergence to $Z(R_\infty)$ and continuity of $K$. Choose deterministic $n_j$ with $\sum_j\E\epsilon_{n_j}\le1$.
+
+At any finite horizon keep the references, actors and the auxiliary matrix martingale $Z_n$ with values in the compact space of densities. Require initial mean $J_\Phi$ and expected sum of the selected defects through that horizon at most one. In a split preserve the child's active reference, its matrix $Z_{n+1}$ and its conditional remaining sum of defects. The current defect is determined at the parent. Backward compact convexification as in \prop{prop:width} gives the stated arity, also at the seed. Indeed each fixed horizon uses a bounded sum of continuous costs, and all local equations are closed.
+Pad zero-weight children by constant valid data. Compactness on finite prefixes now gives one tree satisfying all the bounds, since the costs are nonnegative and the arity is independent of the horizon. In particular $\E\epsilon_{n_j}\to0$ on this tree.
+
+At each selected depth choose at each node a closest mixture in $K(R_{n_j})$. Its at most $1+(DE)^2$ terms can be selected by an extra public split leaving references unchanged. For continuation ignore that choice. Reading there costs at most $\E\epsilon_{n_j}$ in trace error. This already suffices for $L$. In fact on the compressed tree both martingales converge, so the continuous defect has an almost sure limit, which must be zero by bounded convergence along $n_j$. Insert the extra split at every depth.
+For a truncation just before the next such split, use the previous mixture index and the previous local readout channels on the new purifications. The extra trace error in mean tends to zero by the same continuity bound, since $R_{n+1}-R_n\to0$ almost surely. These readouts require no operation on paths that continue.
+\end{proof}
+
+This compression is an existence result. It gives no guarantee on prescribed deadlines. For those we retain the entire vector of requested outputs in \sect{sec:rate}.
+
+\paragraph{Linked instruments.}
+In the countably described convention of \cite[Sec.~2.2]{CLMOW}, retain the refined histories before each coarse-graining. Each refinement applies a conditional one-way instrument, then groups the outcomes. The parties can keep the finer record and use the grouping map to decide the next operation.
+Reading the output at each stage and forgetting the auxiliary record gives compatible prefix operations as in Definition~\ref{def:L}.
+The local maps, groupings and convergence tests can also be coded directly by a real.
+For the positive family of \thm{thm:main}, before padding, let $D_i$ be the local input dimension and $E_i$ the entire flagged output dimension. Reserve a local direct sum $\mathbb C^{D_i}\oplus\mathbb C^{E_i}$, the first summand for the live purification and the second for completed outputs. For a square signature first compress the padded input to the original $D_i$-dimensional input by \eq{eq:pad}. The finite initial random choice can be broadcast in the first instrument.
+At every extension act identically on completed branches. On a live branch apply the next split, retaining the new purification there or writing the final extension in a completed subspace. A separate local finishing step can be inserted at each level.
+Forgetting the transcript at any truncation leaves the completed blocks and a remainder of vanishing trace.
+Thus these finitely branching witnesses give linked instruments on a fixed enlarged signature. The argument compares the degree of the decision problems without identifying all infinite protocol sets.
+
+\section{Convergence without almost sure termination}\label{sec:gap}
+
+Aumann and Hart \cite[Example~5.1 and Prop.~5.2]{AH} use alternating splits approaching a point that cannot be hit in finite time. The curves are also used in \cite[p.~2]{Limits} with an additional test that forces a finite visit.
+Here we want to \emph{allow} convergence to the point. For a channel we must exclude every alternative product decomposition that might avoid it. We do so by imposing two linear relations on each of two families of exit vectors.
+
+\begin{theorem}\label{thm:gap}
+There is a separable channel in $L\setminus A$ with one input qubit and one output qubit at each of two laboratories and Choi entries in $\Q(i)$. With three output levels per party the entries can all be real rational. In each case a binary protocol converges geometrically, even when the live registers themselves are read as outputs.
+\end{theorem}
+
+\begin{proof}
+Use the reference index first and write $[v]=vv^*$ without normalizing. Fix $q=3/4$. Our local exit and live vectors will be
+\[
+ a(s)=\tfrac{\alpha s}{\sqrt2}(H\otimes I)(e_0+s e_3),\qquad
+ b(s)=\tfrac3{\sqrt2}(H\otimes I)(e_0+s e_1+s^2e_2).
+\]
+The local vectors $e_i$ are linearly independent, with $e_0=|00\rangle$. In both examples $e_0,e_1$ have reference index zero and $e_2,e_3$ have reference index one. The two possible choices of the data are
+\[
+\begin{array}{c@{\quad}cc}
+\toprule
+ &\text{qubit output}&\text{three output levels}\\
+\midrule
+3e_1&4\mathrm i|00\rangle+7|01\rangle&4|01\rangle\\
+3e_2&|11\rangle&5|12\rangle\\
+e_3&(37|10\rangle+16|11\rangle)/260&(25/16)|11\rangle\\
+\alpha^2&455/16&7\\
+H&\begin{pmatrix}1/5&-7/5\\0&1\end{pmatrix}&I/5\\
+\bottomrule
+\end{array}
+\]
+Put $R(s)=\Tr_{\rm out}[b(s)]$. The parameters ensure
+\begin{equation}\label{eq:live}
+ R(1)=I/2,\qquad R(s)-R(qs)=\Tr_{\rm out}[a(s)].
+\end{equation}
+Indeed $R(s)=H D(s)H^*/2$, where the two choices of $D(s)$ are respectively
+\[
+ \begin{pmatrix}9+65s^2&7s^3\\7s^3&s^4\end{pmatrix},\qquad
+ \operatorname{diag}(9+16s^2,25s^4).
+\]
+For the first, the upper triangle of $D(s)-D(qs)$ is
+$(455/16)s^2(1,37s/260,(37^2+16^2)s^2/260^2)$.
+For the second its diagonal is $7s^2(1,625s^2/256)$.
+The imaginary coefficient in the first construction eliminates the linear term in the upper left entry while keeping both output levels available.
+
+\smallskip\noindent\emph{A single growing tree.}
+Use \eq{eq:live} as an unnormalized split, dividing child traces by the parent trace for probabilities and normalizing the matrices for states. In cycle $j\ge0$, with $s=q^j$, Alice splits first. On exit finish with $a(s),b(s)$. On continuation Bob makes the same split of his $R(s)$, finishing on exit with $b(qs),a(s)$. Otherwise both now have $R(qs)$ and start the next cycle.
+
+Let $\omega=e_1/\|e_1\|$. Since $R(0)=(9/50)|0\rangle\langle0|$, prescribe
+\begin{equation}\label{eq:small}
+ J=\left(\tfrac9{50}\right)^2[\omega\otimes\omega]+
+ \sum_{\substack{j\ge0\\s=q^j}}\Big([a(s)\otimes b(s)]+[b(qs)\otimes a(s)]\Big).
+\end{equation}
+The two exit marginals sum to $R(s)^{\otimes2}-R(qs)^{\otimes2}$.
+Hence $J$ has joint reference $I/4$. It is separable by closedness. Each entry of the summand is a polynomial in $s$ with zero constant term, over the indicated field. Summing $s^h$ gives $1/(1-q^h)$ for $h>0$, and $[\omega]$ is rational over the same field.
+
+Keep a live purification $c(s)$ of $R(s)$ with $c(s)=(3/\sqrt{50})\omega+O(s^2)$, where the last term denotes a norm bound. Indeed choose its reference-zero row in the fixed output direction of $\omega$, of length $\sqrt{R(s)_{00}}$. The other row can be completed by positivity and has length $\sqrt{R(s)_{11}}=O(s^2)$.
+After $j$ cycles the live contribution is $[c(s)\otimes c(s)]$. Its trace-norm difference from the first term of \eq{eq:small} is $O(s^2)$, and the omitted exits have total trace $(\Tr R(s))^2-(9/50)^2=O(s^2)$. The same estimates hold after the first split of a cycle. By \lem{lem:split} the acting party can implement the split on the purification and the other can change its purification on exit, controlled by the message. Completed histories are frozen. Thus the readouts can be the live registers themselves after local initialization.
+
+\smallskip\noindent\emph{Why the limiting mass cannot be delivered in finite time.}
+Use the local basis $f_i=(H\otimes I)e_i$ of its span. In these coordinates $\omega$ is proportional to $f_1$. The range of $J$ lies in the span of the vectors in \eq{eq:small}. By comparing powers of $s$ in the two exit vectors, we see that every product $u\otimes v$ in this span satisfies
+\begin{align*}
+ u_0v_1=u_3v_0,\qquad &u_0v_2=u_3v_1,\\
+ u_1v_0=q u_0v_3,\qquad &u_2v_0=q u_1v_3,\qquad
+ u_1v_2=u_2v_1=0 .
+\end{align*}
+Here the first exit uses rows $0,3$ and columns $0,1,2$, and the second uses rows $0,1,2$ and columns $0,3$. The extra line $f_1\otimes f_1$ leaves the relations intact. In fact each exit family spans its four coefficient vectors by polynomial interpolation. The two spans meet just in the line through $f_0\otimes f_0$, so adding the limiting line gives rank eight.
+
+The local reference probability of $|1\rangle$ vanishes exactly when the coefficients with indices $2,3$ are zero, since $H$ is upper triangular and invertible. Suppose $u_2=u_3=0$ and $u\ne0$. The relations give $v_2=0$ and $u_1v_3=0$. If $v_3\ne0$, then $u_1=0$ and $u_1v_0=q u_0v_3$ forces $u_0=0$, a contradiction. Conversely, if $v_2=v_3=0$ and $v\ne0$, we have $u_2v_0=u_2v_1=0$ and $u_3v_1=0$. If $u_3\ne0$ then $v_1=0$ and $u_0v_1=u_3v_0$ gives $v_0=0$, again impossible. Thus the two reference probabilities vanish together. Moreover $u_1v_1\ne0$ forces $u_2=v_2=0$, then $u_3=v_3=0$. All these statements apply to product vectors in spectral decompositions of supported product densities.
+
+If an almost surely terminating protocol produced $J$, its terminal product densities would be supported on the range almost surely, by positivity. The two reference probabilities are nonnegative bounded martingales. Either conditional mean is zero exactly when the corresponding terminal value is almost surely zero given the history. The two means therefore vanish together, almost surely at every finite time. Both start at $1/2$ and only one can change per split. Neither can reach zero in finite time.
+
+Finally take the linear functional extracting coefficient $(1,1)$ in the product basis, extended by zero on the orthogonal complement of the span of that basis. Its squared modulus has strictly positive expectation on $J$ by the first term of \eq{eq:small}. It vanishes on every possible finite terminal product vector by the preceding argument. This is a contradiction.
+\end{proof}
+
+The basis used to test the range need not be orthogonal. The test is applied to the Choi matrix in the proof and requires no physical access to a reference.
+
+\section{Testing strict positivity with finitely many terminals}\label{sec:guard}
+
+Consider a two-party split process in signed coordinates. Alice owns a marker $m$ and the even coordinates of $x=(x_0,\ldots,x_5)$. Bob owns the odd ones.
+The indices are cyclic modulo six, with unit vectors $e_i$.
+The finite set $T$ below has 37 points with marker zero and three with marker one.
+Unspecified coordinates vanish.
+\[
+\begin{array}{cll}
+\toprule
+m & x & \text{choices}\\
+\midrule
+0 & e_i+v e_{i+1}-2 e_{i+2} & i\in\mathbb Z/6,\quad v\in\{0,1\}\\
+0 & a e_i+b e_{i+1} & i\in\mathbb Z/6,\quad a,b\in\{1/4,1\}\\
+0 & -e_1 &\\
+1 & e_0-e_1 &\\
+1 & v e_1 & v\in\{0,1\}\\
+\bottomrule
+\end{array}
+\]
+The growth step has a two-dimensional antecedent in Zyskind's posterior construction \cite[Secs.~3--5]{Zstat}. The extra conclusion at the origin lets us stop at ordinary crossings and retain the full continuations on the side edge.
+
+\begin{lemma}[Strict positivity]\label{lem:guard}
+For $0<t\le1/5$ a finite split tree from $(t,t e_0)$ ends in $T$, with a bound on its coordinates independent of $t$.
+For a bounded one-party-at-a-time martingale starting at $o=(0,0)$ with limit in $T\cup\{o\}$ almost surely, the probability of a limit in $T$ is zero.
+\end{lemma}
+
+\begin{proof}
+Put $s=t/(1-t)$. Bob moves $x_1$ to $-1$ with probability $t$ and to $s$ otherwise.
+At $-1$, Alice sets $(m,x_0)$ to $(1,1)$ with probability $t$ and to $(0,0)$ otherwise.
+At $s$, she chooses $(1,0)$ with probability $t$ and $(0,s)$ otherwise.
+The means are correct since $(1-t)s=t$.
+At $(1,0)$ Bob interpolates $s$ between 0 and 1.
+Only the marker-zero pair $s e_0+s e_1$, of probability $(1-t)^2$, remains to be processed.
+
+For $a<1/4$ the owner of $i$ uses the split
+\begin{equation}\label{eq:grow}
+ a e_i+b e_{i+1}
+ =a(e_i+b e_{i+1}-2 e_{i+2})
+ +(1-a)(b e_{i+1}+g(a)e_{i+2}),\qquad
+ g(a)=\frac{2a}{1-a}.
+\end{equation}
+Coordinates $i$ and $i+2$ have the same owner. On the first outcome the other party interpolates $b$ between 0 and 1.
+Two successive continuation moves from an equal pair give the next equal pair with value $g(a)$.
+Until the first crossing of $1/4$, the value after $j$ pairs is
+\[
+ g^{\circ j}(s)=\frac{2^j t}{1-2^j t}.
+\]
+The first successful $j$ is the least with $5\cdot 2^j t\ge1$, including $j=0$ if $t=1/5$.
+A genuine crossing gives a value below $2/3$. Independent endpoint interpolation in $[1/4,1]$ finishes.
+
+For the converse we give a quantitative estimate, which will also distinguish stopping costs. Put $x^{\rm ev}=(x_0,x_2,x_4)$, $x^{\rm od}=(x_1,x_3,x_5)$, and let $x^{\mathrm{opp}(i)}$ denote the triple of parity opposite to $i$. Following the linear-form argument of \cite[Lemma~5.1]{Zstat}, put
+\begin{align}
+ \mathcal{V}(x)&=\|x^{\rm ev}\|_1\|x^{\rm od}\|_1,\qquad
+ L_{i,+}=5x_{i-1}+x_{i+1},\qquad L_{i,-}=x_{i-1},\notag\\
+ \mathcal{B}(x)&=\sum_{i=0}^5\sum_{\delta=\pm1}(\delta x_i)_+
+      \big(\|x^{\mathrm{opp}(i)}\|_1-L_{i,\delta}\big)_+ .
+ \label{eq:barrier}
+\end{align}
+Here $i$ runs over all six indices, the sign selects the form, and $a_+=\max(a,0)$.
+The potential $\mathcal{B}$ is nonnegative and separately convex. It vanishes on both axes, meaning that one entire triple is zero, and at every marker-zero terminal. For instance at $e_i+v e_{i+1}-2e_{i+2}$ the three relevant forms give $v,3,v$, the opposing norms. At a positive adjacent pair they give $b,5a$, which dominate $b,a$. On marker-one terminals $\mathcal{B}\le2$.
+
+For any bounded process with limit $x_\infty$,
+\begin{equation}\label{eq:growth}
+ \E \mathcal{V}(x_{n+1})\le5\E \mathcal{V}(x_n)+\E \mathcal{B}(x_\infty).
+\end{equation}
+Indeed, sum over the frozen indices $i$ and both signs. In each term of $\mathcal{V}(x_{n+1})$, bound the moving norm by its linear form plus the positive excess. The frozen multiplier is known before the split. The form has conditional mean equal to its present value, at most five times the present moving norm. The excess terms cost at most $\mathcal{B}(x_{n+1})$ in total. Conditional Jensen and bounded convergence finish the estimate.
+
+Starting at $o$ the nonnegative terminal marker has mean zero, so it vanishes. Thus $\E \mathcal{B}(x_\infty)=0$ and \eq{eq:growth} keeps $\mathcal{V}$ zero throughout. At the limit every allowed marker-zero point on the axes other than $o$ has coordinate sum $-1$. The expected sum is zero, proving the claim.
+\end{proof}
+
+\paragraph{A law that passes all mixed moment tests.}
+For each $i$ assign mass $1/8$ to $e_i+e_{i+1}/3-2e_{i+2}$ and mass $1/24$ to $e_i+e_{i+1}$ at marker zero.
+Replace the first point by its two endpoints of weights $1/12$ and $1/24$.
+The resulting law on $T$ has total mass one.
+Each first moment is $(-1+1/3)/8+2/24=0$.
+Each adjacent product has mean $(1/3-2/3)/8+1/24=0$, and the antipodal products vanish.
+Thus every mixed product of one coordinate from each party agrees in mean with its value at $o$.
+The lemma excludes realization of this law. The history constraints in the lemma are essential.
+
+\subsection{Comparison with the two-plane construction}\label{sec:comparison}
+
+Here is an alternative marked test deduced from \cite{Zstat}.
+It makes precise how much of \lem{lem:guard} follows from the earlier geometry.
+Give Alice $x\in\R^2$ and the marker, and Bob $y\in\R^2$.
+For $i=0,1$ write $j=1-i$ and $w_i=e_j-2e_i$.
+With marker zero retain the eight exit pairs of \cite[Sec.~3]{Zstat},
+\[
+ (w_i,0),\quad (w_i,e_j),\quad (0,w_i),\quad(e_i,w_i).
+\]
+Add $(a e_i,b e_i)$ with $a,b\in\{1/4,1\}$ for both indices. Include also the axis point $(0,-e_0)$.
+At marker one take $(e_0,-e_0),(0,0),(0,e_0)$.
+These 20 terminals give the same assertion, starting at $(m,x,y)=(t,t e_0,0)$.
+Indeed the opening splits above, using Bob's coordinate zero, leave the live pair $(s e_0,s e_0)$.
+For $s<1/4$ at an equal pair along $e_j$, apply the splitting identity of \cite[Sec.~4]{Zstat}
+\[
+ s e_j=s w_i+(1-s)g(s)e_i
+\]
+first to Alice, then on continuation to Bob.
+On Alice's exit interpolate Bob between $0,e_j$. On Bob's exit interpolate Alice between $0,e_i$.
+Continuation gives the equal pair along $e_i$ with value $g(s)$, so the previous stopping calculation applies.
+
+For the reverse direction, use Zyskind's growth potential \cite[Sec.~5]{Zstat}
+\begin{align*}
+ \sum_{i=0}^1\sum_{\delta=\pm1}\Big[
+ (\delta x_i)_+\big(\|y\|_1-\ell_{i,\delta}(y)\big)_+
+ +(\delta y_i)_+\big(\|x\|_1-k_{i,\delta}(x)\big)_+\Big],\\[-2pt]
+ (\ell_{i,+},\ell_{i,-})=(y_i+5y_j,y_j),\qquad
+ (k_{i,+},k_{i,-})=(x_j+5x_i,x_i),
+\end{align*}
+where the sum runs over both indices and both signs.
+It vanishes on the eight exits by substitution, and on the added marker-zero points since $\ell_{i,+}(b e_i)=b$, $k_{i,+}(a e_i)=5a$, and it vanishes on the axes.
+Starting at zero, the marker and this separately convex potential vanish throughout.
+With $x_i\ne0$ fixed and $y=0$, a next value $y'$ must satisfy
+$\|y'\|_1\le\ell_{i,\operatorname{sign}(x_i)}(y')$.
+The right side has conditional mean zero. The $k$ forms give the reverse argument.
+The same axis and coordinate-sum proof works with an added origin.
+This deduction changes the terminal set and the initial point of the sampling problem. We use the six-coordinate form below so that the same cyclic indexing works for both parties.
+
+\section{Encoding a tree on the natural numbers}\label{sec:program}
+
+\subsection{A universal family and its counter program}
+
+We recall the effective tree normal form, including the uniformity needed later.
+In an existential function definition of a lightface analytic predicate, put the arithmetical part in prenex form. Absorb the number existentials into Skolem functions of the earlier universal numbers and combine all functions into one sequence.
+This gives a list of oracle checks, total on full oracles for the intended predicates.
+For a string of length $k$ simulate the first $k$ checks for $k$ steps and suspend any check querying outside the string.
+Exclude the string if a completed check fails.
+Failure persists on extension and every failure on a full oracle is eventually seen.
+A bounded universal simulator makes the tree predicate primitive recursive even on arbitrary check-program indices.
+Conversely, a branch witnesses the existential function condition.
+We thereby obtain a universal family $W_i(n)$ of lightface analytic predicates, with trees $T_{\langle i,n\rangle}$ whose empty string is always present.
+Ill-foundedness in this family is $\an$-complete. Its complement cannot be analytic, since the predicate $i\mapsto\neg W_i(i)$ cannot be any row.
+In particular ill-foundedness here is not arithmetical.
+Finite branching of the \emph{source tree} would defeat this argument, since for binary trees one need only test for nodes at every depth.
+
+Fix a counter interpreter with the instance index in the initial counters.
+The start vertex $s=B$ begins a number. At $U$ a wait increments a counter and returns to $U$. An end appends that number to the stored string and runs the tree test.
+A failed test leads to a dead vertex. Otherwise the counter is reset and control returns to $B$.
+All work between an end and the next visit to $B$ or rejection is total.
+For implementation by increments, zero-tests with positive decrements, and jumps, store the two sides of a tape as stacks of nonzero digits in a fixed radix with the scanned symbol in finite control.
+Push and pop use multiplication and division with remainder by the radix, implemented by loops transferring units to spare counters.
+Hence the number $n\ge1$ of counters and the control graph can be fixed independently of the input.
+
+Replace each instruction edge by a path of length three with two private intermediate vertices.
+Test and update on the first edge alone. This removes loops, parallel edges and opposed edges, including those arising from self-jumps.
+Write $f_B$ for the unique ordinary edge leaving $B$.
+Add one side edge $\ell$ from $B$ to a new sink $J$ having no other neighbor.
+The tags are the edges and an initial tag $h_0$ incoming only at $s$.
+An edge tag is incident to its two endpoints. We call all tags other than $\ell$ ordinary.
+
+\subsection{Counters, boxes and signed positions}
+
+Counter $c_l$ has true pair $(z_l,u_l)=(2^{-c_l},4^{-c_l})$.
+Write $z$ for the collection of pairs.
+A further scalar $w$ lies in $[0,1]$ and starts at zero.
+Each ordinary edge $f$ has a box of admissible data, initially a unit square per counter and a unit interval for $w$.
+The counter restrictions and updates are
+\[
+\begin{array}{lll}
+\toprule
+\text{instruction}&\text{extra restriction}&(z'_l,u'_l)\\
+\midrule
+\text{increment}&\text{none}&(z_l/2,u_l/4)\\
+\text{zero branch}&z_l=1&(z_l,u_l)\\
+\text{positive decrement}&z_l\le1/2,\ u_l\le1/4&(2z_l,4u_l)\\
+\text{identity or relay}&\text{none}&(z_l,u_l)\\
+\bottomrule
+\end{array}
+\]
+Unaffected pairs stay fixed. Each scaling is of the form $(d_f,d_f^2)$ with $d_f>0$, possibly depending on the counter.
+At $B$ require $w=0$, introduce an extra coordinate $t\in[0,1/5]$ and send $w'=t$.
+On the first edge of a wait require $w\le1/2$ and put $w'=2w$.
+On the first edge of an end put $w'=0$. Elsewhere $w'=w$.
+The updates are affine on their boxes.
+
+Alice's position $X$ consists of blocks $X_h$, one for each tag.
+An ordinary block has a mass $\mu_h$, triples $(y_{hl},z_{hl},u_{hl})$ for $l=1,\ldots,n$, and $w_h$.
+The side block consists of $\mu_\ell,m,x_0,x_2,x_4$.
+Bob has vertex coordinates $\beta_i$ and $b=(x_1,x_3,x_5)$.
+The only affine constraints are
+$\sum_h\mu_h=\sum_i\beta_i=1$. Negative entries are allowed.
+Write $e_i$ for a vertex basis vector when used in $\beta$.
+Let $P_h(z,w)$ have block $h$ of mass one with each $y_{hl}=1$ and the indicated data, all other blocks zero.
+Let $D(t)$ have only the side block, equal to $(1,t,t,0,0)$.
+The initial pair is
+\[
+ a_0=P_{h_0}(z_{\rm in},0),\qquad b_0=(e_s,0).
+\]
+
+\subsection{The allowed terminal pairs}\label{sec:terminals}
+
+The following compact union $\T$ extends the incidence and counter tests of \cite[Lemmas~7--12]{DFRfinite}.
+A list at a vertex encodes a possible instruction. A test on its outgoing edge checks that the next counter data can occur as a positive matrix.
+The side edge compares a fresh $t$ with a copy of that same parameter in the ordinary update.
+
+\paragraph{Vertex lists.}
+For Bob at $(e_i,0)$ and ordinary vertex $i$, form the list $K_i$ of Alice points below.
+Use every incoming tag $h$, every outgoing ordinary edge $f$, and every vertex of its box, including the $t$ interval when present.
+\begin{equation}\label{eq:lists}
+ Q_{hf}=
+ \begin{cases}
+ 2P_h(z,w)-P_f(z',w'),&i\ne B,\\[2pt]
+ 2P_h(z,0)-\tfrac12 P_{f_B}(z',t)-\tfrac12 D(t),&i=B .
+ \end{cases}
+\end{equation}
+A dead vertex has an empty list. Affineness permits interpolation of the same expression at arbitrary box data by a single Alice split.
+
+\paragraph{Edge tests.}
+For $f=(i,j)$ put Bob at $(2e_i-e_j,0)$.
+For ordinary $f$, Alice has only block $f$, of mass one. The convex test set $G_f$ is given by
+\begin{equation}\label{eq:psd}
+ N_l=\begin{pmatrix} y_{fl}&z_{fl}\\ z_{fl}&u_{fl}\end{pmatrix}\succeq0,
+ \qquad \sum_{l=1}^n\Tr N_l\le2n,\qquad 0\le w_f\le1 .
+\end{equation}
+Use two terminal labels, one for each endpoint of the $w_f$ interval, with the same allowed matrices on both. Alice can interpolate an interior $w_f$ by splitting to those endpoints.
+For $\ell$ use the two labels $D(0),D(1/5)$ and denote their convex hull by $G_\ell$.
+
+\paragraph{Sink.}
+At $\beta=e_J$ only the side block of Alice is present, of mass one.
+The coordinates $(m,x)$, using $b$ for the odd entries, range over $T$ from \lem{lem:guard}.
+
+\subsection{From a branch to a protocol}\label{sec:forward}
+
+Given an infinite branch, use $t=2^{-k}/5$ when its next entry is $k$.
+This permits all $k$ waits.
+At a configuration with incoming tag $h$, Alice splits equally between $Q_{hf}$ and $P_f(z',w')$ if $i\ne B$.
+At $B$ (Figure~\ref{fig:choice}) her weights are $1/2$ on $Q_{h f_B}$, $1/4$ on $P_{f_B}(z',t)$ and $1/4$ on $D(t)$.
+Equation~\eq{eq:lists} gives her initial mean. Complete every list outcome by box interpolation.
+On each successor for $f=(i,j)$, Bob uses
+\[
+ e_i=\tfrac12(2e_i-e_j)+\tfrac12 e_j
+\]
+with odd entries zero. On the test outcome true updated pairs give rank-one matrices of trace at most two in \eq{eq:psd}. Interpolate the scalar, or use the endpoints of $G_\ell$.
+At $J$ use \lem{lem:guard}.
+
+All side work at any visited edge has finite depth.
+An ordinary advance has conditional probability $1/4$, or $1/8$ at $B$.
+Thus the probability of infinitely many advances is zero.
+Positions are uniformly bounded and the resulting tree branches finitely.
+Its chosen word need not be computable.
+
+\begin{figure}[htb]
+\centering
+\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(420,119)
+ \color{ink}
+ \put(3,110){\makebox(0,0)[l]{\bfseries Start}}
+ \put(112,110){\makebox(0,0)[l]{\bfseries Alice's split}}
+ \put(243,110){\makebox(0,0)[l]{\bfseries After Bob's split}}
+ \put(412,110){\makebox(0,0)[r]{\bfseries Mass}}
+ \linethickness{0.45pt}
+ \put(3,100){\line(1,0){411}}
+ \put(3,55){\makebox(0,0)[l]{$P_h(z,0)$}}
+ \put(53,55){\line(1,0){19}}
+ \put(72,16){\line(0,1){75}}
+ \put(72,91){\vector(1,0){32}}
+ \put(72,55){\vector(1,0){32}}
+ \put(72,16){\vector(1,0){32}}
+ \put(112,91){\makebox(0,0)[l]{$Q_{h f_B}$}}
+ \put(112,55){\makebox(0,0)[l]{$P_{f_B}(z',t)$}}
+ \put(112,16){\makebox(0,0)[l]{$D(t)$}}
+ \put(167,91){\makebox(0,0)[l]{$1/2$}}
+ \put(167,55){\makebox(0,0)[l]{$1/4$}}
+ \put(167,16){\makebox(0,0)[l]{$1/4$}}
+ \put(193,91){\line(1,0){42}}
+ \put(193,55){\line(1,0){19}}
+ \put(212,46){\line(0,1){18}}
+ \put(212,64){\vector(1,0){23}}
+ \put(212,46){\vector(1,0){23}}
+ \put(193,16){\line(1,0){19}}
+ \put(212,7){\line(0,1){18}}
+ \put(212,25){\vector(1,0){23}}
+ \put(212,7){\vector(1,0){23}}
+ \put(243,91){\makebox(0,0)[l]{List at $B$ (Alice only)}}
+ \put(243,64){\makebox(0,0)[l]{Test $f_B$}}
+ \put(243,46){\makebox(0,0)[l]{Advance toward $U$}}
+ \put(243,25){\makebox(0,0)[l]{Test $\ell$}}
+ \put(412,91){\makebox(0,0)[r]{$1/2$}}
+ \put(412,64){\makebox(0,0)[r]{$1/8$}}
+ \put(412,46){\makebox(0,0)[r]{$1/8$}}
+ \put(412,25){\makebox(0,0)[r]{$1/8$}}
+ \color{citeink}
+ \put(243,7){\makebox(0,0)[l]{\bfseries Enter the sink $J$}}
+ \put(412,7){\makebox(0,0)[r]{$\boldsymbol{1/8}$}}
+\end{picture}
+\caption{Beginning a number. For example, the choice $3$ uses $t=1/40$.
+Three waits double the live scalar to $1/5$. The sink receives the same initial $t$ on a separate branch. The converse recovers these masses at a cut even when the protocol uses different splits.}
+\label{fig:choice}
+\end{figure}
+
+\section{Extracting a branch from an arbitrary process}\label{sec:converse}
+
+Call a position \emph{attainable} if a bounded process satisfying the one-actor equations \eq{eq:mart} starts there and has limit in $\T$ almost surely.
+Write $\mathcal C_i$ for the section of attainable Alice positions at Bob's $(e_i,0)$.
+A first Alice split makes this section convex.
+Conditional on almost every history of a finite-time event, the full continuation is again admissible from its current position.
+We need to average such positions without taking a closure.
+
+\begin{lemma}[Averages of actual continuations]\label{lem:bary}
+The mean of a bounded random vector in finite dimension is a finite convex combination of values from any specified full-measure set of realizations.
+Consequently the mean of attainable Alice positions at a fixed Bob position is attainable. A common finite bound on the remaining number of Bob splits is preserved.
+\end{lemma}
+
+\begin{proof}
+Take the actual range on the full-measure set and its closed convex hull.
+If the mean is on its relative boundary, a proper supporting hyperplane contains the vector almost surely, since its nonnegative affine slack has mean zero.
+Restrict and induct on affine dimension.
+In the relative interior, vertices of a small enclosing simplex can be approximated by points in the ordinary convex hull while still enclosing the mean. Dimension zero is immediate.
+A finite convex combination of actual continuation roots can be performed by Alice before running the corresponding continuations. The finite maximum of their bounds works.
+\end{proof}
+
+\subsection{The vertex cut}
+
+At all terminals, and hence by conditioning at all finite times, we have
+\begin{equation}\label{eq:inc}
+ X_h\otimes\beta_k=0\quad(k\text{ not incident to }h),\qquad
+ X_h\otimes b=0\quad(h\ne\ell).
+\end{equation}
+At least one block has nonzero mass.
+Thus two nonzero vertex coordinates confine Alice to the unique joining edge, with mass one, and three nonzero vertex coordinates are impossible.
+
+\begin{lemma}[Orientation]\label{lem:line}
+On an edge $f=(i,j)$ an attainable position cannot have
+$\beta=r e_i+(1-r)e_j$ with $r<0$.
+\end{lemma}
+\begin{proof}
+Stop at the first exit from $\{\beta_i<0,\ \beta_j>1\}$, or at infinity.
+Inside, \eq{eq:inc} confines Alice to $f$. A Bob move preserves this block, so $\beta$ remains on the line through the exit move.
+Alice alone cannot cause exit. Every finite exit has $\beta_i\ge0$.
+On paths with no exit the limit stays in the closed region. The open region contains no terminal, since the reverse edge is absent. Thus $\beta_i=0$ at such a limit.
+Optional sampling contradicts $\E\beta_i(\tau)=r<0$.
+\end{proof}
+
+\begin{lemma}[Exit balance]\label{lem:exit}
+From $\beta=e_i$ take $\tau=\inf\{n:\beta_i(n)\le0\}$, using the limit if this is infinite.
+There are no incoming crossings up to null events.
+For each outgoing $f=(i,j)$ let $E_f$ be its test event and $D_f$ its crossing event at this cut. Then
+\begin{equation}\label{eq:exit}
+ \Pw(E_f)=\Pw(D_f)=W_f,\qquad
+ \E[\one_{E_f}X_\tau]=\E[\one_{D_f}X_\tau] .
+\end{equation}
+When $W_f>0$, the common conditional Alice mean $g_f$ belongs to $G_f$.
+If $f$ is ordinary then its crossings are finite and $g_f\in\mathcal C_j$.
+From $\beta=e_J$ the process ends at a sink terminal almost surely, for any initial $b$.
+\end{lemma}
+
+\begin{proof}
+Before crossing, Alice is supported on tags incident to $i$.
+A finite crossing is made by Bob and preserves this support.
+Since some $\beta_j$ with $j\ne i$ is nonzero, Alice is confined to the joining edge.
+For an outgoing edge \lem{lem:line} forces $\beta_i=0$ and $\beta_j=1$.
+For an incoming edge we have $\beta_j\ge1$.
+If there is no finite crossing, the incident support persists in the limit.
+A positive limiting $\beta_i$ gives a vertex terminal at $i$ or an outgoing test.
+A zero limiting $\beta_i$ gives the same joining-edge classification as a finite crossing.
+
+For a fixed neighbor $j$ the complete list of contributions, with events involving other neighbors contributing zero, is
+\[
+\begin{array}{lc}
+\toprule
+\text{event at the cut}&\beta_j(\tau)\\
+\midrule
+\text{vertex terminal at }i &0\\
+\text{test on }i\to j\text{ before crossing}&-1\\
+\text{crossing on }i\to j&1\\
+\text{crossing on }j\to i&\ge1\\
+\bottomrule
+\end{array}
+\]
+No incoming neighbor can supply the negative term, since opposed edges were removed.
+Its coordinate has mean zero, excluding all incoming crossings. At the sink this leaves only sink terminals.
+For an outgoing neighbor, optional sampling of $\beta_j$ and $X\beta_j$ now proves \eq{eq:exit}.
+The test side puts its conditional mean in $G_f$ by convexity.
+On ordinary crossings $b=0$ by \eq{eq:inc}. An infinite crossing on such an edge would have just one Alice block with Bob at $(e_j,0)$, impossible for any list point in \eq{eq:lists}.
+Hence these crossings are finite. Their unconditioned future laws given the histories witness attainability almost everywhere.
+Apply \lem{lem:bary} to the crossing side to get $g_f\in\mathcal C_j$.
+The test event, which can depend on the limit, is used only for an integral identity.
+\end{proof}
+
+This extends the finite exit argument of \cite[Lemmas~7--9]{DFRfinite}.
+In particular, the starting Alice vector at an ordinary vertex is a sum of weighted list points and the terms $2W_f g_f$, with the list weights and the $2W_f$ summing to one.
+In a finite tree with at most $d_0$ remaining Bob splits, each ordinary crossing uses one or more of them.
+The averaged successor can therefore be realized with at most $d_0-1$ Bob splits, including the initial Alice mixture of \lem{lem:bary}.
+
+\subsection{Why the conditional means represent counters}
+
+Start at $P_h(z_*,w_*)$ with true pairs and an incoming $h$ at vertex $i$.
+Each incoming tag other than $h$ has zero mass. Only list points using it would contribute to this mass, and positively, so they have weight zero.
+The mass on $h$ gives total list weight $1/2$.
+This already rules out a dead vertex.
+
+For $i\ne B$ let $p_f$ be twice the list weight for edge $f$. Then $\sum_f p_f=1$.
+The outgoing mass equation is $-p_f/2+2W_f=0$.
+For $p_f>0$ average the list data on that edge inside its box and denote the means by bars. Comparing all entries on the incoming and outgoing blocks gives
+\begin{equation}\label{eq:cancel}
+ (z_*,w_*)=\sum_f p_f(\bar z_f,\bar w_f),\qquad
+ g_f=P_f(\bar z'_f,\bar w'_f)\in G_f\cap\mathcal C_j .
+\end{equation}
+Here primes apply the affine update to the means.
+At $B$ the mass equation is $-1/4+2W_f=0$ on \emph{each} of $f_B,\ell$, giving
+\begin{equation}\label{eq:sideweight}
+ W_{f_B}=W_\ell=1/8,\qquad
+ g_{f_B}=P_{f_B}(\bar z',\bar t),\qquad g_\ell=D(\bar t).
+\end{equation}
+The incoming average now has one ordinary weight one and $w_*=0$.
+
+For a fixed counter write $(v_f,u_f)$ for its mean pair \emph{before} the update on $f$, and $(v_*,v_*^2)$ for the starting pair.
+In the outgoing mean the $y$ entry is exactly one.
+Its determinant in \eq{eq:psd} is $d_f^2(u_f-v_f^2)\ge0$.
+As in \cite[Lemma~10]{DFRfinite}, the incoming equations give
+\begin{equation}\label{eq:variance}
+ 0=\sum_f p_f\big[(u_f-v_f^2)+(v_f-v_*)^2\big].
+\end{equation}
+Both terms vanish on every positive edge. Thus each edge mean has the true pair, even though the individual list vertices used for interpolation need not lie on the counter curve.
+The disjoint restrictions on true zero and positive counters now force the correct branch of every deterministic test.
+
+\subsection{The compulsory side crossing}
+
+\begin{lemma}\label{lem:positive}
+At every attainable true start of a number, $\bar t>0$ in \eq{eq:sideweight}.
+\end{lemma}
+\begin{proof}
+Suppose $\bar t=0$.
+All used list parameters are zero by nonnegativity.
+The side tests are $D(0)$ almost surely on their event by the same argument applied to their mean.
+Ordinary tests and ordinary crossings have zero cycle coordinates by confinement and \eq{eq:inc}.
+On the side crossing the \emph{mean} of the marker is zero, but the individual positions and Bob's odd coordinates are not prescribed by that fact.
+
+Use the stopping time
+\begin{equation}\label{eq:sigma}
+ \sigma=
+ \begin{cases}
+ \tau,&\tau<\infty\ \text{and the crossing is ordinary},\\
+ \infty,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The type of crossing is known at a finite crossing, so $\{\sigma\le n\}\in\F_n$.
+Stop the original process at $\sigma$, keeping its filtration.
+Every finite side crossing retains its entire continuation, which ends at $J$ almost surely by \lem{lem:exit}. An infinite side crossing is already a sink terminal.
+Project to $(m,x)$. This bounded one-actor martingale starts at $o$ and ends in $T$ with probability $1/8$ and at $o$ with probability $7/8$.
+This contradicts \lem{lem:guard}.
+In particular we have neither conditioned on future success nor replaced a crossing position by its average inside the process.
+\end{proof}
+
+\begin{proposition}[Extraction]\label{prop:extract}
+The graph start is attainable exactly when the input tree has a branch. No instance has a finite-depth realization of the graph start.
+\end{proposition}
+\begin{proof}
+The forward direction is \sect{sec:forward}.
+Conversely, the ordinary mean successor at $B$ reaches $U$ through relays with $w>0$.
+Take the end successor whenever its weight is positive.
+Otherwise the wait has weight one, so \eq{eq:cancel} doubles $w$ exactly and increments the counter.
+The scalar cannot keep doubling within $[0,1]$.
+The number of waits before the chosen end is therefore finite. An end resets $w$ to zero.
+The subsequent deterministic check is total, and rejection would give an empty section.
+Repeating yields a branch through the source tree.
+Only existence of successive attainable means is used. No effective selector or positive probability of following infinitely many choices is needed.
+
+In finite depth the same reasoning yields at least one ordinary successor at each true configuration, with a strictly smaller nonnegative budget of Bob splits.
+There is no accepting terminal and a reject is impossible.
+This contradicts finite descent.
+\end{proof}
+
+\section{One rational channel for all possible branches}\label{sec:channel}
+
+A terminal set leaves the distribution of its labels free. A channel fixes every output block.
+Following the prescription of \cite[Lemmas~13--16]{DFRfinite}, we give a small part of the total mass to an actual graph process and fill the rest by local splits.
+Two additional reference coordinates force an implementation to reveal the graph start.
+We give the rational realization explicitly, then prove that the two coordinates still force finite hits for a limit of readouts.
+
+\subsection{Reference coordinates and output supports}
+
+Call the two signed affine spaces of \sect{sec:program} the payload spaces, with dimensions $p-1,q-1$.
+Choose rational simplices centered at $a_0,b_0$ with corners $c_l,d_k$ and barycentric coordinates $\gamma^A,\gamma^B$.
+For Alice, drop one mass and index the remaining coordinates by $i<p$. Use
+\[
+ \gamma_i^A(a)=\frac1p+\frac{a_i-a_{0i}}{2p^2(2n+10)},\qquad
+ \gamma_p^A=1-\sum_{i<p}\gamma_i^A ,
+\]
+and the analogous expression with $q$ for Bob.
+All displacements on the lists, edge sets, forward configurations and the construction of \lem{lem:guard} are bounded by $2n+10$.
+For the matrices this follows from the trace cap in \eq{eq:psd}.
+Even in the completed coordinate the loss is at most $(p-1)/(2p^2)$.
+Thus all these points have coordinates at least $1/(2p)$ or $1/(2q)$ as appropriate.
+
+Append an apex $\star$ on each side. Write $[u,a]=u\star+(1-u)a$ with full barycentric vector $\Gamma=(u,(1-u)\gamma(a))$ and identify $a$ with $[0,a]$.
+Alice's apex mass is $\alpha$, Bob's is $\zeta$.
+Use $X$ and $(\beta,b)$ now for the remaining coordinates scaled by $1-\alpha$ and $1-\zeta$, respectively.
+In particular the mass sums are $1-\alpha$ and $1-\zeta$.
+There is no division at the apex.
+
+Enumerate the graph labels by $j=1,\ldots,M_0$, counting each endpoint set of \eq{eq:psd} as one label.
+Set
+\begin{equation}\label{eq:params}
+ r=2n+1,\qquad \tau_0=\frac{1}{16M_0pq},\qquad
+ \lambda=\frac{\tau_0}{2r},\qquad \rho=\frac{\lambda}{4}.
+\end{equation}
+The full roots are $r_A=[1/2,a_0]$ and $r_B=[\lambda/2,b_0]$.
+With input dimensions $D_A=p+1,D_B=q+1$ encode a full position $a$ as a diagonal reference by
+\begin{equation}\label{eq:encode}
+ \mathcal E_i(a)_{jj}=\frac1{D_i}+
+ \frac{\Gamma_j(a)-\Gamma_j(r_i)}{2D_i},\qquad i=A,B .
+\end{equation}
+The entries are at least $1/(2D_i)$ on the full simplex and the roots are maximally mixed.
+For the converse take the diagonal of an arbitrary reference and invert \eq{eq:encode}. This affine operation gives uniformly bounded signed positions for the fixed instance, even when intermediate values fall outside the simplices.
+
+\begin{lemma}[Rational supports]\label{lem:support}
+Each label has a real rational product density $\Theta_j$ on the two local reference--output systems.
+Its Bob factor is pure and its Alice factor is a normalized projection of rank at most $r$.
+The reference positions of product densities supported on this block are exactly the pairs allowed by the label.
+\end{lemma}
+\begin{proof}
+For a rational point of a full simplex purify \eq{eq:encode} with four orthogonal output coordinates per reference index, disjoint for distinct indices.
+A nonnegative rational $a/b$ is a sum of four rational squares by writing $ab$ as a sum of four integer squares and dividing the integers by $b$.
+Denote the pure density by $\psi_i(a)$, with $a$ now the position.
+Similarly every real rational positive semidefinite matrix of order $r$ has a rational factorization $L^{\mathsf T}L$ with $4r$ rows.
+Eliminate a positive diagonal pivot by a Schur complement and repeat.
+If no such pivot remains, positivity forces the residual to vanish.
+The resulting rank-one terms have nonnegative rational coefficients, to which the same four-square construction applies.
+Finite search suffices to make these choices computably.
+
+For an Alice label in \eq{eq:psd} with $w_f$ fixed, let $\sigma$ be a density on an index zero and $n$ pairs of indices.
+Set $N_l=2n\,\operatorname{Re}\sigma[l]$ on the principal pairs.
+This fills the entire label, since each real part is positive semidefinite on real vectors and conversely one can take diagonal blocks $N_l/(2n)$ with the trace slack at index zero.
+Write $g(\sigma)$ for the resulting position.
+Represent each entry of $\mathcal E_A(g(\sigma))$ as $\Tr(E_j\sigma)$, homogenizing constants by $\Tr\sigma=1$.
+These real symmetric effects are rational, positive by testing all pure states, and sum to $I$.
+With $L_j^{\mathsf T}L_j=E_j$ define
+\[
+ Wv=\sum_j |j\rangle_{\rm ref}|j\rangle_{\rm out}\otimes L_jv .
+\]
+Then $W^*W=I$. Every density on its range is $W\sigma W^*$, and the output copy of $j$ kills reference off-diagonals on tracing out.
+Its reference is exactly $\mathcal E_A(g(\sigma))$.
+Use $WW^*/r$ as the prescribed Alice factor, and pure point factors elsewhere.
+Local output dimensions $4rD_A,4D_B$ suffice before adding flags.
+\end{proof}
+
+\subsection{The fixed blocks}
+
+For each $\Theta_j$ let $L^j$ be the outer product of its payload barycentric vectors, taking $\sigma=I/r$ for a range label.
+Define four arrays, with $1\le l\le p$, $1\le k\le q$,
+\begin{equation}\label{eq:arrays}
+ R_{lk}=\frac1{pq},\qquad
+ B_{lk}=\tau_0\sum_j L^j_{lk}-\rho R_{lk},\qquad
+ U_k=\sum_l B_{lk},\qquad S_{lk}=(1-\lambda)R_{lk}-2B_{lk}.
+\end{equation}
+Here $B_{lk}$ is an array, distinct from the vertex $B$.
+Write $\Psi(a,b)=\psi_A(a)\otimes\psi_B(b)$.
+Both laboratories receive the same output flag in orthogonal local registers.
+We prescribe the normalized Choi matrix by its diagonal blocks on the matched flags.
+\begin{equation}\label{eq:flags}
+\begin{array}{cl}
+\toprule
+\text{flag}&\text{unnormalized block}\\
+\midrule
+ M&(\lambda/2)\Psi(\star_A,[1/2,b_0])\\
+ V&\rho\,\Psi(a_0,\star_B)\\
+ H_j&\tau_0\Theta_j\\
+ U(k)&U_k\Psi(\star_A,d_k)\\
+ S(l,k)&S_{lk}\Psi([1/2,c_l],d_k)\\
+\bottomrule
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{prop:channel}
+Formula~\eq{eq:flags} specifies a real rational separable channel computably from the tree index, in dimensions independent of the index.
+\end{proposition}
+\begin{proof}
+Each $L^j_{lk}\ge1/(4pq)$, so $B_{lk}\ge(\tau_0 M_0/4-\rho)/(pq)>0$ and $2B_{lk}\le 2\tau_0 M_0=1/(8pq)$.
+This gives strictly positive weights throughout.
+Index the apices by 0. The sum of the weighted full barycentric tensors has entries
+\[
+\begin{array}{cll}
+(0,0)&\lambda/4&\\
+(l,0)&\rho/p&=\lambda/(4p)\\
+(0,k)&\lambda/(4q)+U_k+\tfrac12\sum_l S_{lk}&=(2-\lambda)/(4q)\\
+(l,k)&\tau_0\sum_j L^j_{lk}+\tfrac12 S_{lk}&=(1-\lambda/2)/(2pq).
+\end{array}
+\]
+These equal the entries of $\Gamma(r_A)\otimes\Gamma(r_B)$.
+The affine maps \eq{eq:encode} act linearly on homogeneous barycentric vectors, so the joint reference is maximally mixed.
+All blocks are products with rational entries.
+The fixed interpreter determines the labels and dimensions. Larger initial counters change the bit lengths of rational entries only.
+\end{proof}
+
+\subsection{Completing any successful graph protocol}\label{sec:residual}
+
+Bob splits $r_B$ to $[1/2,b_0]$ with probability $\lambda$ and to $b_0$ otherwise.
+In the first case Alice splits equally to $\star_A$ and $a_0$. The apex gives flag $M$.
+At $a_0$, Bob splits equally to $\star_B$ and $b_0$, giving flag $V$ and the graph start, respectively.
+Thus the graph receives weight $\rho$.
+
+Use the protocol of \sect{sec:forward} with the supported extensions of \lem{lem:support}.
+Before multiplying by $\rho$ let $Z_j$ be its total contribution to label $j$.
+The traces sum to one. At a fixed label the Bob factor is always the same pure density. The Alice factor of $Z_j$ is supported on the prescribed range and has trace at most one.
+Therefore $0\preceq Z_j\preceq r\Theta_j$ and
+\[
+ Y_j=\tau_0\Theta_j-\rho Z_j,\qquad
+ y_j=\Tr Y_j\ge\tau_0-\rho r=7\tau_0/8 .
+\]
+Each $Y_j$ is a positive product because the Bob factor is common.
+Write $a_j,b_j$ for the payload positions of $Y_j/y_j$ and $s_0=\sum_j y_j=\tau_0 M_0-\rho$.
+The graph starts at the two simplex centers. Preservation of all cross-party barycentric products gives the graph tensor $R$.
+Linearity for the fixed Bob factor gives
+\begin{equation}\label{eq:residual}
+ \sum_j y_j\gamma^A(a_j)\otimes\gamma^B(b_j)=B .
+\end{equation}
+The residuals depend on the chosen protocol. None occurs in the definition of the channel.
+
+On the other initial branch of mass $1-\lambda$ choose $j$ with probability $y_j/s_0$.
+Alice proposes $[1/2,a_j]$ with probability $1/p$, keeping her half-apex and using the fallback payload $(p a_0-a_j)/(p-1)$ otherwise.
+Bob proposes $b_j$ independently with probability $1/q$ and uses $(q b_0-b_j)/(q-1)$ otherwise.
+The fallback barycentric entries are $(1-\gamma^A_l(a_j))/(p-1)$ and $(1-\gamma^B_k(b_j))/(q-1)$, hence legal.
+If both proposals succeed, keep them with probability
+\[
+ \frac{2s_0pq}{1-\lambda}\le\frac{1}{8(1-\lambda)}<1 .
+\]
+The unconditional kept mass for $j$ is $2y_j$.
+Alice splits equally to the payload and apex. The payload supplies $Y_j/y_j$ at flag $H_j$ with mass $y_j$.
+At the apex Bob splits to corners, giving the column sums $U_k$ of \eq{eq:residual}.
+On every unkept outcome split both current payloads independently to corners, retaining Alice's half-apex.
+Before removing the kept outcomes the payload tensor was $(1-\lambda)R$.
+Removal subtracts $2B$ by \eq{eq:residual}, yielding exactly the $S(l,k)$ weights.
+This proves almost sure implementation of \eq{eq:flags} on positive instances.
+
+\subsection{How the flags force two finite hits}\label{sec:hits}
+
+\begin{lemma}[Limiting labels]\label{lem:limits}
+If one tree has readouts converging to \eq{eq:flags}, its limiting reference positions almost surely belong to the permitted union of pairs.
+The event $V$ of a limiting pair of type $V$ has probability exactly $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ project onto the direct sum of the matched flag supports in \eq{eq:flags}.
+A product density supported on $P$ has independent flag distributions with zero probability of disagreement.
+Both are therefore concentrated on the same singleton.
+Positivity eliminates coherences with unused flag spaces. The remaining support condition gives precisely the allowed reference pairs by \lem{lem:support}.
+
+At the common readout depths the expectation of the leakage $\Tr((I-P)\bigotimes_i U_n^i)$ tends to zero.
+Choose a deterministic subsequence with summable expected leakage. Almost surely leakage then tends to zero, and the references converge along the entire process.
+Compactness of local densities shows that every cluster point of the product readouts on this subsequence is supported on $P$ and has the limiting references.
+Only $V$ has apex coordinates $(0,1)$.
+Thus the conditional probability of Alice's $V$ flag converges along the subsequence to the indicator of type $V$, even if the readouts oscillate.
+Its expectations tend to $\rho$, proving the assertion.
+\end{proof}
+
+\begin{lemma}[Two finite hits]\label{lem:hits}
+A convergent implementation of \eq{eq:flags} has a positive-probability set of finite histories at the graph start with full conditional continuations ending in $\T$ almost surely.
+For a finite implementation these continuations have bounded depth.
+\end{lemma}
+\begin{proof}
+Write $H$ for the union of the graph types $H_j$.
+The possible terminal apex pairs in the order of \eq{eq:flags} are
+$(1,1/2),(0,1),(0,0),(1,0),(1/2,0)$.
+Consequently at the limit, and by separate affinity and conditioning at every time,
+\begin{equation}\label{eq:apex}
+ \alpha,\zeta\ge0,\qquad
+ \alpha(\zeta-1/2)\le0,\qquad
+ \zeta\big(X-(1-\alpha)a_0\big)=0 .
+\end{equation}
+
+Let $S_0$ be the first hit of $\alpha=0$.
+On $V$ eventually $\zeta>1/2$, so $S_0<\infty$.
+At a finite hit Alice has moved, and the preceding positive $\alpha$ gives $\zeta_{S_0}\le1/2$.
+Thereafter $\alpha$ is absorbed at zero and only $V,H$ remain.
+On $\{S_0<\infty\}$ we have $\Pw(V\mid\F_{S_0})=\zeta_{S_0}$.
+For $E_0=\{S_0<\infty,\ \zeta_{S_0}>0\}$ this yields
+\begin{equation}\label{eq:positivehits}
+ \E[\one_{E_0}\zeta_{S_0}]=\rho,\qquad
+ \Pw(E_0\cap H)=\E[\one_{E_0}(1-\zeta_{S_0})]\ge\rho .
+\end{equation}
+
+On $E_0$ let $U_0$ be the first subsequent hit of $\zeta=0$.
+Until then $X=a_0$ by \eq{eq:apex}.
+No graph terminal has this Alice position. Indeed only list points at $s$ use $h_0$, and those have other nonzero blocks.
+Thus $U_0$ is finite on $E_0\cap H$.
+Bob causes the hit and leaves $X=a_0$ unchanged.
+After $S_0$ the mixed products $\mu_{h_0}\beta_k$ for $k\ne s$ and $\mu_{h_0} b$ vanish at both possible terminal types $V,H$, hence at all intervening times.
+At $U_0$ the tag mass is one, so $(\beta,b)=(e_s,0)$.
+Both apex coordinates stay zero thereafter.
+
+Equation~\eq{eq:positivehits} shows that the event of finite second hits on $E_0$ has positive probability.
+At almost every such history the full conditional law gives the desired continuation.
+The event $H$ was used to lower-bound the mass of the hits. The continuation itself is conditioned only on the recorded history at the hit.
+\end{proof}
+
+\subsection{Following a finite word in the original law}\label{sec:word}
+
+We record a version of extraction that keeps probabilities. It will serve both the effectivity argument and the moment lower bound.
+Starting at the second hit of \lem{lem:hits}, mark the event of reaching it on $E_0$. Recursively, for a finite string of ordinary edges, extend the marked event by requiring the next vertex cut to be a finite crossing on the indicated edge. The cut is restarted from the previous hit. Each event belongs to the history at its last hit, with no restriction on what happens later. Its probability is taken in the original law.
+
+At a positive marked event with true conditional mean, the entire conditional future starts with Bob fixed at the current vertex and Alice possibly random. One can precede it by a single Alice split from her mean, revealing the random history and its position. The vertex cut is unaffected. Thus \eq{eq:cancel}--\eq{eq:variance} apply to these very events. Each extension of positive mass has the true updated counter pairs in mean. Its relative mass is $p_f/4$ away from $B$, and $1/8$ for the ordinary edge at $B$. If no end has positive mass the wait doubles the scalar mean.
+
+Every positive end crossing can be continued to a branch. Its reset is followed by the deterministic check, which cannot reject at an attainable configuration, and then by a fresh choice at $B$. A positive wait crossing can also be continued to a branch if its updated scalar mean is positive, by the doubling argument. A wait with mean zero has no such guarantee.
+
+\begin{lemma}[Recognizing crossings]\label{lem:open}
+For a process from the graph start with limit in $\T$, the marked event for each finite ordinary edge word agrees almost surely with an effectively enumerable union of open cylinder sets. The cylinders use strict rational polynomial inequalities in finite histories.
+\end{lemma}
+\begin{proof}
+Write the word as $i_0\to i_1\to\cdots\to i_r$. The empty word imposes no condition. For $r>0$ enumerate integers
+\[
+ n_0=0,\qquad n_1>0,\qquad n_a\le m_a\ (1\le a\le r),\qquad m_a<n_{a+1}\ (1\le a<r).
+\]
+Require $\beta_{i_a}>0$ at all times from $n_a$ through $n_{a+1}-1$ for $0\le a<r$ and $\beta_{i_r}>0$ from $n_r$ through $m_r$. At time $m_a$, $1\le a\le r$, require a nonzero Alice block on a tag not incident to $i_{a-1}$. This last condition is strict positivity of a sum of squares.
+
+Suppose first that these tests pass. Starting at $i_{a-1}$ the first crossing cannot precede $n_a$, by the required positivity of the old coordinate. It must occur by $m_a$, since \eq{eq:inc} makes the old coordinate zero there. The new coordinate is positive throughout this window, so \lem{lem:exit} forces exactly the indicated edge. This proves the implication inductively, since the new coordinate stays positive until the next window begins.
+
+Conversely take the actual crossing times as $n_a$. At arrival Alice is confined to the edge just crossed. Before the next crossing she must acquire a block on another tag incident to $i_a$. Indeed the next crossing is by Bob and requires Alice to be on the next edge already. If there is no further finite crossing, the limit is a list or outgoing test at $i_a$, or a limiting side crossing. Each uses a tag other than the arrival edge. In either case a nonzero such block occurs at a finite time while the new coordinate is positive. No other tag joins the same two vertices. This supplies $m_a$, also for the final edge. Only countably many null exceptions from the cut identities are discarded.
+\end{proof}
+
+One cannot simply test whether a computable real coordinate has reached zero. The extra observation at $m_a$ certifies the crossing even when its exact time cannot be computed.
+
+\subsection{The promise and the fixed signature}\label{sec:promise}
+
+\begin{lemma}\label{lem:promise}
+For every tree index the channel \eq{eq:flags} belongs to $C\setminus F$.
+\end{lemma}
+\begin{proof}
+For any $k$ choose $t=2^{-k}/5$ at the first visit to $B$.
+Take $k$ waits and truncate on reaching $U$ again, before any word test. Finish all side branches.
+The one unfinished branch has weight at most $4^{-k}$ and can use any product extension at its current references.
+The vector of finished label contributions has a jointly convergent subsequence in a finite-dimensional compact set.
+The limits $Z_j$ satisfy the support bounds and have traces summing to one.
+They give graph tensor $R$, since all positions stay bounded and the missing mass tends to zero.
+Use the \emph{same} finite residual completion of \sect{sec:residual} for these limits with each finite prefix in the subsequence.
+The resulting channels converge to \eq{eq:flags}.
+This proves closure without requiring compatible initial choices of $t$.
+A finite implementation would give a finite graph tree by \lem{lem:hits}, contrary to \prop{prop:extract}.
+\end{proof}
+
+\paragraph{Padding.}
+Choose $d$ large enough for every local input and flagged output here and in the two deterministic specializations of \sect{sec:closure}, including any reserved live workspace. Enlarge $d$ once to include the example of \sect{sec:gap} and the fixed program of \sect{sec:moments} as well.
+For a coordinate isometry $V$ the embedding $Z\mapsto VZV^*$ has a rational channel left inverse
+\begin{equation}\label{eq:pad}
+ Z\longmapsto V^* Z V+\Tr((I-VV^*)Z)|0\rangle\langle 0| .
+\end{equation}
+Precompose by local left inverses and postcompose by embeddings. Reverse the two choices to recover the original channel.
+These fixed operations preserve all the protocol classes used in \eq{eq:main}, including consistency across readouts, and preserve distance to $F$ by contractivity in both directions.
+Changing the probe incurs at most a constant dimension factor in event probabilities. All pre- and postprocessing here is local.
+
+\begin{proof}[Proof of \thm{thm:main}]
+Use the tree family of \sect{sec:program}, the blocks \eq{eq:flags} and the padding above.
+The forward construction gives a finitely branching witness in $A$.
+Conversely any witness in $L$ gives an attainable start by \lem{lem:hits} and hence a branch by \prop{prop:extract}.
+The promise follows from \lem{lem:promise}. The upper bounds follow from \lem{lem:law}.
+\end{proof}
+
+\section{Depth beyond hyperarithmetic schedules}\label{sec:rate}
+
+We now prove \thm{thm:rate}. A separate optimal tree for each precision would make the next test too weak.
+For a channel code $x$ and finite list $r(1),\ldots,r(m)$ let $Q(x,r{\upharpoonright}m)$ ask for one finite tree and
+\[
+ d_1<\cdots<d_m,\qquad d_j\le r(j),\qquad
+ \|J_{d_j}-J_x\|_1\le 2^{-j}\quad(1\le j\le m).
+\]
+The depths refer to alternative readouts on the same prefix operations.
+
+\begin{lemma}[Fixed deadlines]\label{lem:deadlines}
+The finite predicate $Q$ is decidable.
+For any total function $r$, all its finite tests pass if and only if a single process and a single increasing depth sequence meet all the deadlines and error bounds.
+\end{lemma}
+
+\begin{proof}
+There are finitely many lists of possible depths.
+For each list, repeat the compression of \prop{prop:width}, preserving the child's active reference and the vector of conditional output matrices for \emph{all} requested depths still ahead.
+This last vector has real dimension at most $m(DE)^2$.
+A readout at the current node can be fixed before compression, since it acts on the present purification only when truncating.
+Compress the public seed with the entire vector as well.
+All constraints, including closed trace-norm comparisons via the positive square root of $X^*X$, are semialgebraic.
+This gives a decision test and shows necessity by truncating an infinite witness.
+
+For sufficiency take witnesses for increasing $m$. By a diagonal subsequence each $d_j$ eventually stabilizes, since it is bounded by the fixed $r(j)$. Strict increase persists.
+Pad finite processes with constant references, dummy actors and valid extensions at unused times.
+Their laws on the compact product of \lem{lem:law} have a weakly convergent subsequence.
+The closed support conditions and the cylinder equations \eq{eq:cyl} pass to the limit.
+At each stabilized depth the mean product readout depends continuously on the law, and the norm bound is closed. Thus the limit satisfies every requirement.
+It need not have countable support. No almost sure termination constraint is used in this compactness argument.
+\end{proof}
+
+\subsection{Which schedules are possible?}
+
+A schedule bounds the sizes of successive integers on some branch. This does not mean that one can compute the branch from that schedule. All computability statements in the next lemma are relative to an arbitrary oracle $z$. The bounds may depend on the fixed instance.
+
+\begin{samepage}\begin{lemma}\label{lem:bounded}
+For the reduction in \thm{thm:main} the following are equivalent.
+\begin{enumerate}
+\item A single process meets the error and depth conditions in \eq{eq:quant} under some $z$-computable schedule for the given channel.
+\item The source tree has a branch bounded coordinatewise by a $z$-computable function.
+\item Some almost surely terminating realization has a $z$-computable tail bound, with residual probability at most $2^{-j}$ at the $j$th deadline.
+\end{enumerate}
+\end{lemma}\end{samepage}
+
+\begin{proof}
+Truncation gives $(3)\Rightarrow(1)$. For $(2)\Rightarrow(3)$, run the forward construction on the bounded branch. To bound the work through $N$ ordinary edges it suffices to know upper bounds on its first $N$ entries. The side test for symbol $k$ takes at most $2k+O(1)$ steps and the overhead per edge is bounded. The residual completion has fixed finite depth. Only a mass of at most $4^{-N}$ can still be running. These arguments survive padding by \sect{sec:promise}, which costs a fixed factor in probabilities. For $(1)\Rightarrow(2)$ remove padding first. By \eq{eq:diamond} the fixed factor in trace error can be absorbed by shifting $j$ by a constant.
+
+\smallskip\noindent\emph{A compact family starting at the graph.}
+Fix a witnessing schedule. As in \lem{lem:law}, use the cylinder polynomial integrals of a law $\mu$, each in a box bounded by a computable integer, together with the bounded discrete choices of depths. The local conditions, \eq{eq:cyl} and the scheduled norm bounds can all be imposed by a $z$-effective list of closed semialgebraic constraints, each mentioning finitely many coordinates. For a support condition $g\ge0$, impose $\int gp\ge0$ for all rational polynomials $p$ nonnegative on the relevant finite box. Uniform approximation of nonnegative continuous functions by squares proves sufficiency. Use both signs for an equality.
+
+By \lem{lem:hits} some fixed time $h$ has positive probability of being the second hit on $E_0$. Fix such an $h$ and a rational $a>0$ below that probability for one witness. They can be hardwired. Adjoin another probability law $\nu$ on the same history space. Require $a\nu\le\mu$, the graph start at $h$ under $\nu$, and the split equations for $\nu$ from $h$ on. Domination is tested on all nonnegative cylinder polynomials. This is again a compact system of the same kind. It is nonempty by conditioning that witness at the stated hit, an event known by time $h$.
+For \emph{every} pair in the system the limiting support conclusion of \lem{lem:limits} transfers by domination. Both apex coordinates vanish from $h$ on under $\nu$, by nonnegativity and the martingale equations. Thus the projected law starting at $h$ ends in $\T$ almost surely. We do not require an effective way to disintegrate $\mu$.
+
+\smallskip\noindent\emph{Bounding a complete choice.}
+By \lem{lem:open}, positive $\nu$-probability of a word can be expressed as an enumerable union of strict tests
+$\int p\,\dd\nu>b$ with rational cylinder polynomials $p$ and rational $b$. Indeed on each open cylinder take a continuous nonnegative function positive exactly there, using minima and positive parts of the defining polynomials. Search by quantifier elimination for uniform polynomial approximations with error at most $\epsilon$, and use thresholds $b>\epsilon$. Each corresponding \emph{closed} test $\int p\,\dd\nu\ge b$ still certifies positivity.
+
+Start with the compact system and the empty word. At each node keep a compact subsystem on which the assigned word has positive probability and ends at $B$. Enumerate the strict tests for all extensions by one whole number, including its successful return to $B$. These cover the subsystem. For each law the end-priority argument of \sect{sec:word} completes a number in finitely many positive crossings. It cannot reject. We can find a finite subcover relative to $z$. Indeed the negations of the strict tests are closed. Emptiness together with the subsystem is witnessed by a finite infeasible sublist by compactness, and finite infeasibility is decidable by real quantifier elimination.
+
+For each selected test keep a child labelled by its extension, adjoining the corresponding closed test to the subsystem. The children still cover their parent. Include the empty candidate cover in the search, so that even an empty subsystem with no listed extensions causes no delay. This builds a $z$-computable finitely branching tree with explicit finite child lists. Take the maximum new symbol at each level. A pair in the original nonempty system belongs to a nested chain of children, and all their words complete successful tests. The successive maxima therefore bound a branch. This proves (2).
+\end{proof}
+
+\begin{proof}[Proof of \thm{thm:rate}]
+Let $H(x)$ denote existence of a hyperarithmetic schedule on some process for the channel coded by $x$. By \lem{lem:deadlines},
+\[
+ H(x)\ \Longleftrightarrow\ \exists r\in\Hyp\ \forall m\ Q(x,r{\upharpoonright}m).
+\]
+Kleene's hyperarithmetic quantification theorem \cite[Thm.~3H.1]{Moschovakis} puts this predicate in $\coan$.
+If a recursive tree has a hyperarithmetically bounded branch, it has a hyperarithmetic branch. Restrict to the bounded tree and use the jump of the bound to test whether an extension survives at every finite level. Finite branching makes this sufficient, and one more jump preserves hyperarithmeticity. Thus by \lem{lem:bounded}, $H(\Phi_e)$ is equivalent to the existence of a hyperarithmetic branch.
+
+The Spector--Gandy theorem \cite[Thm.~3H.2]{Moschovakis} expresses every lightface $\coan$ predicate on integers as existence of a hyperarithmetic branch in a uniformly recursive tree. The bounded simulation of \sect{sec:program} preserves the branches of these total tests. This proves $\coan$-hardness.
+
+In fact take the disjoint union, under distinct first symbols, of each source tree with a fixed recursive ill-founded tree having no hyperarithmetic branch \cite[Lemma~7.18]{Marker}. This preserves existence of a hyperarithmetic branch and ensures that \emph{every} image lies in $A\setminus F$. Taking just the fixed tree gives $\Phi_*$ in \eq{eq:quant}. An integer exceeding a finite expected depth would give even a computable tail bound by Markov's inequality. Diamond error dominates normalized Choi trace error, and the reverse comparison costs only an index shift. Independent approximation is treated in \sect{sec:distance}.
+\end{proof}
+
+For the single instance alone one can avoid effective extraction. On the reduction family $H$ implies ill-foundedness. If the converse held, the $\an$-complete source would be $\coan$, contradicting the diagonal argument in \sect{sec:program}.
+
+\section{Stopping costs and computable presentations}\label{sec:cost}
+
+Let $T$ now denote the number of public splits of an almost surely terminating protocol.
+Its distribution is taken on the normalized Choi probes.
+The event bound of \sect{sec:model} gives a factor $D$ for expectations of nonnegative costs on arbitrary inputs.
+Thus existence of a finite uniform moment or a computable tail bound is unchanged by this probe convention.
+
+\begin{theorem}\label{thm:cost}
+Each of the conditions $\E T<\infty$ and $\E b^T<\infty$ for some $b>1$ gives a $\Sigma^0_2$-complete exact membership problem.
+Existence of a total computable $r$ satisfying
+$\Pw(T>r(j))\le2^{-j}$ for all $j\ge1$ gives a $\Sigma^0_3$-complete problem.
+Existence of a computably presented protocol as defined below is also $\Sigma^0_3$-complete.
+All four lower bounds hold under the promise of \thm{thm:main}.
+\end{theorem}
+
+\subsection{One arity bound for all cost tests}
+
+\begin{lemma}\label{lem:cost}
+Let $g\colon\N\to\Q_{\ge0}$ be computable, nondecreasing and unbounded, and let $K\ge1$ be an integer.
+Existence of an exact realization with $\E g(T)\le K$ is equivalent to a universal sequence of decidable finite tests.
+\end{lemma}
+\begin{proof}
+At horizon $n$ allow a tree with some leaves stopped by $n$ and all other paths still live at $n$.
+Let $S_m$ be the unnormalized sum of stopped outputs through depth $m$.
+Require
+\[
+ S_n\preceq J_\Phi,\qquad \E g(T\wedge n)\le K .
+\]
+Necessity follows by positivity of the remaining Choi contribution.
+The test does not require a separate implementation of the remainder.
+Retain in each split the active marginal, the conditional sum of stopped outputs and one conditional cost.
+As in \prop{prop:width}, arity $2+d^2+(DE)^2$ suffices, also for the seed.
+The test is semialgebraic using the finite table of rational costs.
+
+Unlike the bound in \lem{lem:deadlines}, this arity works simultaneously for every horizon.
+Pad zero-probability children with valid default continuations and extend the witnesses beyond their horizons by dummy data.
+In the product of these compact parameter spaces, take a subsequence converging on every fixed finite prefix. Stop bits and actors have discrete topology.
+All local requirements are closed. For $m\le n$, each longer witness satisfies
+\[
+ 0\preceq S_m\preceq S_n\preceq J_\Phi,\qquad
+ \E g(T\wedge m)\le\E g(T\wedge n)\le K .
+\]
+These bounds pass to the limiting prefix at $m$.
+For $g(m)>0$ the surviving mass is at most $K/g(m)$, which tends to zero.
+The limit therefore stops almost surely. Its stopped sum equals the target since the positive residual has trace zero.
+Monotone convergence gives the cost bound for that same realization.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \prop{prop:arity}]
+For an arbitrary witness in $A$, choose increasing integers $r(j)$ with $\Pw(T>r(j))\le2^{-j}$. The integer cost $g(t)=\#\{j:r(j)<t\}$ is unbounded and has expectation at most one. The compactness argument of \lem{lem:cost} needs no computability assumption on this table, which is needed only for decidability. It produces an almost surely terminating witness with the asserted arity.
+\end{proof}
+
+For $g(t)=t$ or $g(t)=b^t$ existentially choose $K$ and, in the second case, a rational $b>1$.
+A real base can be decreased to such a rational one.
+The lemma gives the $\Sigma^0_2$ upper bounds with arbitrary real local parameters.
+For the tail condition enlarge the schedule to be strictly increasing and put
+\[
+ g(t)=\#\{j\ge1:r(j)<t\}.
+\]
+The function is computable, nondecreasing and unbounded. By Tonelli's theorem,
+\[
+ \E g(T)=\sum_{j\ge1}\Pw(T>r(j))\le1 .
+\]
+Conversely, given the cost bound, search for an $m$ with $g(m)>K2^j$.
+Markov's inequality then gives a computable deadline.
+For a proposed index of $g$, totality, the order and sign conditions, unboundedness and success of all finite tests together are $\Pi^0_2$.
+Indeed each horizon needs only finitely many values of the table, and each prescribed lower bound needs one witnessed larger value.
+Quantifying over the index and $K$ gives $\Sigma^0_3$.
+
+\subsection{Computable descriptions}
+
+A \emph{computable presentation} is a total program on finite histories with finite child lists, discrete actors and leaf indications, and rational fast Cauchy names for all split probabilities, reference matrices and leaf outputs.
+Include the finite seed as a list at depth zero.
+Zero probability children are allowed, with default data off the positive histories.
+Names may, for example, have successive differences bounded by $2^{-s-1}$ from precision $s$ to $s+1$, in each real coordinate.
+
+For a proposed program, totality of the discrete responses and all name queries is $\Pi^0_2$.
+A violation of a fast Cauchy bound or a closed local condition on a positive history is finitely witnessed once the relevant queries terminate, since positive path weight is semidecidable.
+Finally require for each $j$ a depth $m$ at which
+\[
+ \Pw(T>m)<2^{-j},\qquad \|J_\Phi-S_m\|_1<2^{-j}.
+\]
+Strict inequalities have finite certificates from approximations.
+They are necessary by positivity and the trace of the omitted sum, and imply almost sure termination and exact equality by convergence.
+The condition on an index is $\Pi^0_2$, giving the claimed $\Sigma^0_3$ upper bound.
+
+\subsection{Hardness under the same promise}
+
+For a $\Sigma^0_2$ predicate $\exists n\,\forall j\,R(e,n,j)$ with primitive recursive $R$, let the first symbol choose $n$, force all later symbols to be zero, and test the $j$th requirement on the $j$th subsequent symbol.
+A false predicate excludes even $L$.
+For a good $n$, only the first side test can have large depth depending on $n$. All later choices use $t=1/5$.
+The deterministic checks may take increasingly many instructions, but the overhead per subdivided edge is bounded.
+A path finishing at ordinary transition $l$ has depth at most $c_n+cl$, and the probability of reaching that transition is at most $4^{1-l}$.
+For $1<b^c<4$, the series $b^{c_n}\sum_{l\ge1}4^{1-l}b^{cl}$ is finite.
+The other channel branches have bounded cost. This proves both moment lower bounds.
+
+For a $\Sigma^0_3$ predicate $\exists n\,\forall j\,\exists k\,R(e,n,j,k)$ use the first symbol for $n$ and the subsequent symbols for witnesses $k$.
+When a branch exists there is a computable one, by hardwiring a good $n$ and searching for each witness.
+Uniform selection of that $n$ is unnecessary.
+The graph data and the finite side interpolations are computable along this branch.
+To compute $Z_j$ in \sect{sec:residual}, simulate $N$ ordinary edges and finish all their side branches.
+The missing trace is at most $4^{-N}$, which also bounds every missing matrix entry by positivity.
+Since $y_j\ge7\tau_0/8$, division for the residual states is effective.
+The reference entries are bounded away from zero by \eq{eq:encode}, and matrix square roots on positive contractions are computable by uniform polynomial approximation.
+One can keep fixed finite interpolation lists, including outcomes of probability zero.
+
+For clarity, padding introduces no test of equality to zero on computable reals.
+Under local preprocessing \eq{eq:pad} the new maximally mixed input maps to a density dominating a fixed positive multiple of the old maximally mixed input.
+Equivalently apply the associated local completely positive transformation to each conditional reference or output factor, then renormalize.
+Its trace on a normalized reference is uniformly bounded below by that multiple. Reweight each split by the ratios of the new traces of child and parent, so a zero weight remains zero.
+This gives computable local names after padding.
+
+Finally the surviving probability of a computably presented finite-list protocol is uniformly computable at each depth.
+Dovetail depths and precisions to witness strict bounds whenever termination is almost sure.
+Thus the positive witnesses also give computable tails. A negative instance again excludes $L$.
+This completes the proof of \thm{thm:cost}.
+
+\paragraph{Distinctions.}
+A finite mean gives a computable tail by hardwiring an integer upper bound.
+Together with the strict hierarchy of complete degrees, the inclusions show that finite mean lies strictly between $F$ and the computable-tail class, which lies strictly below $A$.
+The equal $\Sigma^0_3$ degrees mask a further strict inclusion, proved in \sect{sec:effect}.
+
+If instead every path must terminate, including null paths, finite branching gives bounded depth by K\"onig's lemma.
+For a well-founded countably branching tree use induction from the leaves.
+At each node take a finite barycenter of actual child references and conditional matrices by \lem{lem:bary}. By induction the chosen continuations have finite realizations, hence a finite maximum depth.
+The same argument applies to a countable seed. This convention gives precisely $F$.
+
+\subsection{Computing a protocol versus bounding its tail}\label{sec:effect}
+
+\begin{proposition}\label{prop:present}
+On the reduction family a computably presented realization in $A$ exists exactly when the source tree has a computable branch. Some channels with a finite exponential moment have no computably presented realization.
+\end{proposition}
+\begin{proof}
+The forward construction along a computable branch was justified above. Conversely suppose a computable finite-list presentation is given. After undoing the padding we can still enumerate all positive finite histories and compute their reference entries there. Indeed local input processing applies a fixed computable completely positive map on each reference, with the appropriate dimension factor in the normalized Choi convention. Apply it to the \emph{unnormalized} history matrices, semidecide strict positivity of the new trace, then normalize only on the enumerated histories. No decision about a zero denominator is required.
+
+The second hit of \lem{lem:hits} has a positive atom at some finite depth. Hardwire one such history. From that node, positive probability of a finite ordinary word is semidecidable by \lem{lem:open}. Dovetail the strict tests on the positive finite descendants. Starting at $B$, search for a complete positive extension through the next return to $B$. Such an extension exists by \sect{sec:word}. Iteration computes an infinite valid branch. Neither this assertion nor \lem{lem:bounded} requires a uniform choice of a starting hit from the channel code.
+
+For the separation take binary strings $s$ such that, for $i<|s|$, if program $i$ on $i$ returns a bit within $|s|$ steps then $s(i)$ differs from that bit. This primitive recursive tree has a branch by choosing the opposite of each eventual bit, with arbitrary choices elsewhere. Diagonalization excludes computable branches. Yet every symbol is bounded by one, so the ordinary geometric decay and bounded side work give a finite exponential moment. This also separates computable tails from computable presentations.
+\end{proof}
+
+\subsection{Finite moments without an exponential tail}\label{sec:moments}
+
+We show that the two $\Sigma^0_2$ rows of Table~\ref{tab:degrees} describe different channel sets. The obstacle to an exponential moment is the work needed on the side branch. A long sequence of ordinary waits alone would have exponentially small probability.
+
+\begin{lemma}[Cost of a small initial mean]\label{lem:forced}
+Consider any almost surely terminating realization of the unpadded channel in \eq{eq:flags}. At a positive marked event of \sect{sec:word} at $B$, let $\bar t$ be the conditional mean in \eq{eq:sideweight}. With $T$ measured from the start of the original protocol,
+\[
+ \Pw(T>m\mid\text{marked event})\ \ge\ \tfrac1{30}-5^m\bar t
+ \qquad(m\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+All probabilities below are conditional on this event at the hit, with the whole future retained.
+From the marked hit run the process stopped by \eq{eq:sigma} and project to the marker and six cycle coordinates. Its initial mean is zero. Its initial $\mathcal{V}$ is zero even if Alice's initial position is random, since Bob's triple is zero.
+
+The sink event has probability $1/8$. On all other events the odd coordinates vanish at the cut. The list outcomes at $B$ contribute $-\bar t/4$ to the marker mean before conditioning on the sink and to the mean of the coordinate sum, by \eq{eq:lists} and list mass $1/2$. The side test contributes $\bar t/8$ to each, and ordinary tests and crossings contribute zero. Thus on the sink event the conditional means of the marker and of the coordinate sum are both $\bar t$.
+At a sink terminal, writing $M$ for its marker,
+\[
+ 1+\sum_i x_i\le 3\one_{\{\mathcal{V}>0\}}+2M .
+\]
+Indeed the sum is $-1$ on marker-zero axis terminals, at most one on marker-one terminals, and at most two everywhere. Hence the probability of a sink terminal with $\mathcal{V}>0$ is at least $(1-\bar t)/24\ge1/30$. At each such terminal $\mathcal{V}\ge1/16$.
+
+Off the sink $\mathcal{B}(x_\infty)=0$ in the notation of \eq{eq:barrier}. At the sink $\mathcal{B}\le2M$, so $\E \mathcal{B}(x_\infty)\le\bar t/4$. Iterating \eq{eq:growth} gives $\E \mathcal{V}(x_m)\le(5^m-1)\bar t/16$ at $m$ steps after the hit. If the original protocol has stopped by absolute time $m$, the projected process is already frozen by this relative time. Markov's inequality bounds the mass of the indicated terminals already reached by $5^m\bar t$. Subtraction proves the claim.
+\end{proof}
+
+\begin{proposition}[A hierarchy of stopping costs]\label{prop:moments}
+For every rational $0<\theta<1$ there is a real rational separable channel with a computably presented realization satisfying
+$\E\exp(c T^\theta)<\infty$ for some $c>0$. No realization satisfies
+$\E\exp(c T^\gamma)<\infty$ for any $\gamma>\theta$ and $c>0$.
+The square signature is independent of $\theta$.
+\end{proposition}
+\begin{proof}
+For example, at $\theta=1/2$ we will force the successive choices $2,4,16,256,\ldots$, each the square of its predecessor. In the forward protocol the probability of reaching a choice is exponentially small in the preceding number. The worst-case depth of its side test grows linearly in the new number.
+
+Write $\theta=u/v$ for positive integers $u<v$. Use a fixed counter program with $u,v$ in initial counters, whose only valid sequence is
+\[
+ b_0=1,\qquad b_{i+1}=\lceil v b_i/u\rceil,\qquad k_i=2^{b_i}.
+\]
+Here $k_i$ is the number chosen at stage $i$ and the $b_i$ are internal exponents. In particular
+$k_{i+1}\ge2k_i$ and $k_i^{1/\theta}\le k_{i+1}<2k_i^{1/\theta}$.
+
+Check each number \emph{after} the end. Store the current exponent and make a working copy. Starting at one, double a temporary counter once per unit of the copy, transferring units into a spare counter twice each and interchanging roles. Compare the result with the claimed number by simultaneous decrements. Reject any discrepancy. Compute the next exponent by repeated addition and division with remainder, keeping copies of $u,v$. These loops terminate, and on valid choices their total cost is $O_{u,v}(k_i)$ since the successive doublings cost a geometric sum and the exponent update costs $O_{u,v}(1+b_i)$. The control and number of counters are fixed. This specializes the verifier in \sect{sec:program} without changing the split rules.
+
+Let $l_i$ count the subdivided ordinary edges before the visit to $B$ at stage $i$. For $i\ge1$,
+\[
+ k_{i-1}\le l_i=O_{u,v}(k_{i-1}),\qquad
+ k_{i-1}\le k_i^\theta<2^\theta k_{i-1}.
+\]
+The first estimate uses the waits and the doubling of successive numbers.
+In the forward protocol all paths finishing during stage $i$ have depth at most $C(1+l_i+k_i)$, including the growth steps of \eq{eq:grow}. Thus $T^\theta\le C'(1+l_i)$ on these paths. The probability of reaching the stage is at most $4^{-l_i}$. Taking $cC'<\log 4$ gives the finite moment by summation over the strictly increasing $l_i$. The branch is computable, so the presentation argument above applies.
+
+The reverse implication needs care at the last visit to $U$ in a stage. A protocol may put only a tiny weight $p$ on the correct end. It may give all remaining weight to a wait whose scalar is zero, allowing that part of the graph to wait forever. The resulting decrease in the initial mean raises the cost of the \emph{current} stage.
+
+For an arbitrary terminating realization let $M_i$ be the marked probability at stage $i$ along the valid word and $t_i$ its $\bar t$. We have $M_0\ge\rho$. Suppose $M_i>0$. The first $k_i$ waits are forced, because any earlier positive end would extend to a different valid sequence. At the next visit to $U$ the incoming scalar mean is $2^{k_i}t_i>0$. A positive wait with positive updated mean would again extend to a different valid sequence, by \sect{sec:word}. Any wait there thus contributes zero to the incoming scalar mean. If $p_i$ is the normalized end weight in \eq{eq:cancel}, then
+\begin{equation}\label{eq:thin}
+ 0<2^{k_i}t_i=p_i\bar w_{\rm end}\le p_i,\qquad
+ M_{i+1}\ge M_i p_i\,8^{-(l_{i+1}-l_i)} .
+\end{equation}
+Indeed the end crossing has relative weight $p_i/4$, and every other transition on this stage has relative weight at least $1/8$. This also proves inductively that $M_i>0$ for all $i$.
+
+Put $H_i=-\log M_i$ and $L_i=\log(1/t_i)$, with natural logarithms. By \eq{eq:thin},
+\[
+ k_i\log 2+\log(1/p_i)\le L_i,\qquad
+ H_{i+1}\le H_i+C_1 L_i ,
+\]
+since $l_{i+1}-l_i=O_{u,v}(k_i)$. At $m_i=\lfloor L_i/(2\log 5)\rfloor$ the error term in \lem{lem:forced} is at most $\sqrt{t_i}$. Thus $\Pw(T>m_i)\ge M_i/60$ for all large $i$.
+If $K=\E\exp(cT^\gamma)<\infty$ for $\theta<\gamma\le1$, we obtain
+\[
+ c m_i^\gamma\le H_i+\log(60K),\qquad
+ L_i\le C_2(1+H_i)^{1/\gamma},\qquad
+ 1+H_{i+1}\le C_3(1+H_i)^{1/\gamma}.
+\]
+The constants are independent of $i$. Taking logarithms and iterating gives $\log(1+H_i)=O(\gamma^{-i})$ for $\gamma<1$ and $O(i)$ for $\gamma=1$. Yet
+\[
+ \log(1+H_i)\ge\gamma\log k_i-O(1)
+ \ge\gamma(\log 2)\,\theta^{-i}-O(1),
+\]
+a contradiction. Larger exponents imply a finite exponential moment and are excluded as well. The event bounds under the local maps in \sect{sec:promise} transfer both assertions to square padding.
+\end{proof}
+
+Consequently even finiteness of all polynomial moments in one realization need not yield an exponential moment in any realization. For each fixed rational $0<\theta\le1$ the class with some finite $\E\exp(cT^\theta)$ is $\Sigma^0_2$-complete. Indeed one can use $g(t)=b^{\lfloor t^\theta\rfloor}$ with rational $b>1$ in \lem{lem:cost}. Rounding costs at most a factor $b$, and the integer exponent is computable by integer power comparisons. The exponential-moment reduction in \sect{sec:cost} gives hardness since its negative cases exclude $L$.
+
+\section{Finite implementation and closure}\label{sec:closure}
+
+The preceding reduction puts every instance in the closure.
+To classify closure itself we need a different negative case, one that excludes approximation by \emph{unrelated} finite trees.
+
+\begin{theorem}\label{thm:finite}
+Membership in $F$ is $\Sigma^0_1$-complete. Membership in $C$ and in $C\setminus F$ is $\Pi^0_1$-complete.
+The lower bounds hold for real rational separable channels at the common fixed signature.
+\end{theorem}
+
+\subsection{Two rules at a halt}
+
+Use a fixed deterministic universal counter program with a dummy start, no choice, side edge, marker coordinates or scalar $w$.
+Keep the subdivision, counter boxes, ordinary lists and matrix tests, using one label per matrix test without a scalar.
+The two rules differ only in the list allowed at a halting vertex.
+\[
+ \begin{array}{cl}
+ +& P_h(z)\ \text{for every incoming }h\text{ and cube vertex }z,\\
+ -& \text{the empty list}.
+ \end{array}
+\]
+The dummy start prevents a halting label with Alice position $a_0$.
+Use \eq{eq:flags} for each label set.
+Under $+$ the forward simulation stops at a halt by interpolation.
+For an infinite run under either rule the continuation probability of $1/4$ per edge gives almost sure termination.
+A finite protocol under $+$ forces a halt by the Bob budget argument with a halting point as base case. In a finite tree a crossing already at a halting point simply needs no further splits.
+Under $-$ no finite protocol exists.
+This reproves the finite computation of \cite[Thm.~1]{DFRfinite} with the rational support construction and isolates the change needed for closure.
+
+\subsection{Stability of the graph cut under unrelated approximations}
+
+For rule $-$ call a root \emph{viable} if it is the limit of roots of finite split trees on a common bounded box with expected leaf distance to the graph terminal set tending to zero.
+Use Euclidean distances in the signed coordinates and allow arbitrary bounded intermediate positions satisfying the affine normalizations.
+At a fixed Bob position the section of viable Alice roots is convex.
+Indeed, translate Bob throughout each approximating tree by the vanishing discrepancy at its root before taking a finite Alice mixture. This preserves splits and changes leaf errors by $o(1)$.
+
+\begin{lemma}[Retained histories]\label{lem:retained}
+Suppose a sequence of bounded finite split trees has mean terminal distance tending to zero to a compact allowed set.
+At any sequence of cuts, the limiting first and mixed moments, after passing to a subsequence, can be represented by a finite mixture of limiting cut positions with full conditional subtrees of vanishing mean terminal distance.
+\end{lemma}
+\begin{proof}
+Use finite trees with finite branching, as supplied for physical approximants by \prop{prop:width}.
+Let $Z$ be terminal distance and choose $\delta\downarrow0$ with $\E Z\le\delta^3$.
+Call a path good if at every node on it the original conditional expectation of $Z$ is at most $\delta^2$.
+Stopping at the first violation bounds the probability of bad paths by $\delta$.
+On a good path all terminal bi-affine identities and upper bounds hold at every node up to $O(\delta^2)$ by conditioning, since the functions are Lipschitz on a common bounded box.
+
+Use the good paths only to form the \emph{unnormalized} cut moments of $1,X,\beta,X\otimes\beta$ (or the corresponding full positions).
+Omitted mass changes these by $O(\delta)$. Compress by Carath\'eodory, retaining the mass coordinate and using actual cut nodes on good paths.
+Take a subsequence of the bounded lists and weights and discard terms of zero limiting weight.
+Each selected node has small conditional error in its original tree.
+Keep its entire original conditional law, including paths that would later violate the tolerance.
+Conditioning the process on being good need not preserve the martingale property.
+\end{proof}
+
+\begin{lemma}[Viable successors]\label{lem:stable}
+Under rule $-$, viability of a true nonhalting configuration implies viability of its true successor. A halting configuration cannot be viable.
+\end{lemma}
+
+\begin{proof}
+First extend \lem{lem:line} to viable roots.
+Suppose the limiting root has $\beta_i=r<0,\ \beta_j=1-r$ for $f=(i,j)$.
+Choose $0<c<-r$. In each approximant stop at a leaf or at the first exit from $\{\beta_i<-c,\ \beta_j>1/2\}$.
+At a retained interior node, the approximate identities \eq{eq:inc} imply that all blocks except $f$ are $O(\delta^2)$ and $\mu_f=1+O(\delta^2)$.
+A Bob exit preserves this mass, forcing vertex coordinates off the line to be $O(\delta^2)$.
+Exit through $\beta_j\le1/2$ thus gives $\beta_i\ge1/2-O(\delta^2)$, and the other exit already gives $\beta_i\ge-c$.
+A retained leaf cannot stay inside, since the closed region contains no terminal with the required incidence and orientation.
+Boundedness makes the lost mass negligible. Taking the mean at the cut gives $r\ge-c$, a contradiction.
+
+Now let the limiting root have $\beta=e_i$.
+Cut at the first $\beta_i\le\delta$ or at a leaf.
+A retained leaf before crossing has $\beta_i>\delta$ and is within $\delta^2$ of an allowed point.
+Terminal vertex entries lie in $\{-1,0,1,2\}$, so such a leaf limits to a vertex list point at $i$ or an outgoing test.
+At a crossing the parent has $\beta_i>\delta$, making all nonincident Alice blocks $O(\delta)$ by \eq{eq:inc}. Bob moves, preserving these blocks.
+Apply \lem{lem:retained} and, on a further subsequence, fix the type of each retained term as crossing or leaf.
+Each positive limiting crossing is viable. The exact limiting incidence relations and the viable line bound give the four cases of \lem{lem:exit}.
+
+The limiting moments eliminate incoming crossings and equate the mass and Alice mean of each outgoing test and crossing.
+The mean of the finitely many viable successor positions at fixed Bob is viable by convexity.
+Thus \eq{eq:cancel} and \eq{eq:variance}, with the scalar omitted, force the genuine deterministic successor to be viable.
+At a halt the empty list cannot supply the required incoming mass.
+\end{proof}
+
+\subsection{Stability of the two flag hits}
+
+\begin{lemma}\label{lem:stableflag}
+If the channel for rule $-$ is in $C$, its graph start is viable.
+\end{lemma}
+
+\begin{proof}
+Take finite approximants and on each product leaf assign a nearest allowed full reference position.
+The expected distance tends to zero.
+Indeed the product states form a compact space, and leakage is bounded away from zero on any closed subset whose positions stay a positive distance from the allowed union.
+The mean leakage tends to zero.
+The mass assigned to $V$ stays bounded below by a positive constant.
+Otherwise take a weak limit of a subsequence of product leaf laws.
+It has zero leakage, and its expected $V$ flag probability is $\rho$.
+By definite flags and separation of the apex pair $(0,1)$ from the other types, a neighborhood of that pair assigned to $V$ must have positive limiting mass.
+
+Apply the good-path estimate of \lem{lem:retained} for the full allowed set.
+Cut at the first $\alpha\le\delta$ or a leaf.
+Good paths assigned to $V$ cross. Among first-crossing nodes reached by these paths one has original conditional $V$ mass bounded below by a fixed positive constant, by summing over disjoint crossing subtrees.
+At its parent $\alpha>\delta$ gives $\zeta\le1/2+O(\delta)$ by \eq{eq:apex}. Alice's crossing leaves $\zeta$ unchanged.
+At the child the conditional $V$ mass and the error bound give $\zeta$ bounded away from zero, while $|\alpha|\le\delta+O(\delta^2)$.
+Thus $X\to a_0$. Only $V,H$ can retain nonvanishing conditional mass, since all other allowed points have $\alpha\ge1/2$.
+The original conditional trees therefore have vanishing mean distance to the smaller $V,H$ union.
+
+Restart the good-path estimate for this smaller set with a fresh $\delta\downarrow0$.
+The mass assigned to $H$ is bounded below since the root has $\zeta\le1/2+o(1)$ and only $V$ has $\zeta=1$.
+Follow a good path assigned to $H$ to the first $\zeta\le\delta$.
+Throughout it $\alpha=O(\delta^2)$.
+At the preceding node $\zeta>\delta$ forces $X=a_0+O(\delta)$ by \eq{eq:apex}, unchanged in Bob's move.
+At the child the mixed initial-tag equations of \lem{lem:hits} hold up to $O(\delta^2)$, so $\beta\to e_s$.
+The remaining conditional $V$ mass tends to zero by the small $\zeta$.
+The full conditional subtree now has vanishing mean distance to the graph set.
+Project away the apices by the affine maps
+\[
+ X\longmapsto X+\alpha a_0,\qquad
+ \beta\longmapsto\beta+\zeta e_s .
+\]
+They restore the mass normalizations, preserve the splits and fix all graph terminals.
+The resulting sequence witnesses viability at the start.
+\end{proof}
+
+\begin{proof}[Proof of \thm{thm:finite}]
+If a computation halts, finitely many applications of \lem{lem:stable} from the viable start of \lem{lem:stableflag} would make the halting configuration viable.
+Thus halting excludes closure for $-$.
+The two reductions give
+\[
+ \begin{array}{lcc@{\qquad}cc}
+ \toprule
+ &F_+&C_+&F_-&C_-\\
+ \midrule
+ \text{halts}&1&1&0&0\\
+ \text{runs forever}&0&1&0&1\\
+ \bottomrule
+ \end{array}
+\]
+Enumeration over $r$ in \prop{prop:width} gives the c.e. upper bound for $F$.
+The distance algorithm of \sect{sec:distance} enumerates the complement of $C$, hence also the complement of $C\setminus F$ by union with $F$.
+The table gives the matching lower bounds.
+\end{proof}
+
+At the common signature $F_r\subsetneq F$ for every $r$ by decidability at bounded depth.
+A nonhalting $+$ instance lies in $A\setminus F$, a well-founded tree in \eq{eq:main} gives a member of $C\setminus L$, and a halting $-$ instance lies in $S\setminus C$.
+Also $A\setminus F$ and $L\setminus F$ are $\an$-complete, and $C\setminus A$ and $C\setminus L$ are $\coan$-complete, by \eq{eq:main} and intersection with arithmetical predicates.
+
+\section{Independent approximation and computable distance}\label{sec:distance}
+
+We give a self-contained quantitative argument for the distance upper bound.
+The rate is weaker than existing results.
+At fixed dimensions DFR \cite[Thm.~1 and Cor.~3]{DFRapprox} gives
+$O(\epsilon^{-1}\log(1/\epsilon))$ turns, $O(\epsilon^{-1})$ for qubit inputs, and effective distance brackets for algebraic instruments.
+Theorem~1.1 of \cite{Diamond} gives a $C(d_1,\ldots,d_k)/n$ error bound in $n$ turns.
+Our cubic bound below follows by smoothing a finite average of iterated concavifications. It suffices for both \thm{thm:rate} and \thm{thm:finite}.
+
+\begin{proposition}[An elementary round bound]\label{prop:modulus}
+For $k$ laboratories use $D=\prod_i d_i$, $d=\max_i d_i$ and $m=\max(1,d^2-1)$.
+Given $0<\eta\le1$ put
+\begin{equation}\label{eq:modulus}
+ t=\frac{\eta}{4k},\qquad h=\frac{t}{2dm},\qquad
+ N=\left\lceil\frac{200km}{\eta h^2}\right\rceil,\qquad R=N+k-1 .
+\end{equation}
+Then, independently of the output dimensions,
+\begin{equation}\label{eq:approx}
+ \sup_{\Phi\in C}\dist_\diamond(\Phi,F_R)\le D\eta .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a Hermitian tester of operator norm at most one on normalized Choi matrices.
+On the product of reference state spaces let $v_0$ be the largest payoff over product extensions.
+Let $C_i f$ be the supremum of the mean of $f$ over splits in block $i$ with its mean fixed.
+The best depth-$j+1$ payoff is $v_{j+1}=\max_i C_i v_j$.
+A seed cannot improve a linear supremum.
+The $v_j$ increase, have absolute value at most one and are upper semicontinuous by compactness of the finite-depth relations.
+Their supremum is the least separately concave majorant of $v_0$, by passing finite Jensen inequalities to the limit and iterating the recursion in the opposite direction.
+At the maximally mixed root this gives the support function of $C$.
+
+For $f=N^{-1}\sum_{j<N}v_j$, a trivial split and the order of supremum and averaging give
+\[
+ f\le C_i f\le\frac1N\sum_{j<N}C_i v_j
+ \le f+\frac{v_N-v_0}{N}\le f+\frac2N .
+\]
+Each $C_i f$ is concave in block $i$ and upper semicontinuous by compact convexification of the hypograph truncated below at $-1$.
+
+Center each density at $I/d_i$ and use Hilbert--Schmidt orthonormal coordinates on the traceless Hermitians.
+Independently in every coordinate take noise $Z$ of density $h^{-1}\kappa(u/h)$, where
+$\kappa(u)=35(1-u^2)_+^3/32$.
+Write $Sf(x)=\E f((1-t)x+Z)$.
+Block noise has operator norm at most $\sqrt m h\le t/(2d)$.
+Hence each perturbed density is
+$(1-t)\sigma_i+t(I/d_i+Z_i/t)$, uniformly inside the state space.
+Convolution is valid on a neighborhood of the domain by extending the integrands by zero outside it.
+Direct integration gives $\int\kappa=1$, $\|\kappa'\|_1=35/16$ and
+$\|\kappa''\|_1\le(35/16)(6+12+6)<100$.
+The first derivative vanishes at the endpoints. Mixed partials cost at most $(35/16)^2/h^2$, so every second partial of the product kernel has $L^1$ norm at most $100/h^2$.
+
+Now $S(C_i f)$ is concave in block $i$.
+Each entry of the block Hessian of $S(f-C_i f)$ is bounded in absolute value by $200/(Nh^2)$, by differentiation of the convolution.
+With $K=100m/(Nh^2)$, subtracting $K\|x\|^2$ therefore restores separate concavity.
+Since $\|x\|^2\le k$, a separately concave majorant of $v_0$ is
+\[
+ Sf(x)-K\|x\|^2+kK+2kt .
+\]
+Indeed, mix each optimizing local extension with an arbitrary extension of the added density.
+The original product has coefficient $(1-t)^k$, so the payoff loss is at most $2(1-(1-t)^k)\le2kt$.
+
+At zero we have $Sf(0)\le\E v_{N-1}(Z)\le v_R(0)$ by successive concavification for the $k$ independent mean-zero noises.
+This inequality uses Jensen at each split and needs no measurable choice of optimizers.
+Equation~\eq{eq:modulus} gives $N=\lceil12800\,k^3d^2m^3/\eta^3\rceil$ and $kK+2kt\le\eta$.
+Thus in every dual trace direction the support error is at most $\eta$.
+Separation from the compact convex set $F_R$ enlarged by a trace-norm ball gives the same bound for normalized Choi trace distance.
+
+For any linear map $\Delta$,
+\begin{equation}\label{eq:diamond}
+ \|J_\Delta\|_1\le\|\Delta\|_\diamond\le D\|J_\Delta\|_1 .
+\end{equation}
+The first inequality tests the maximally entangled input.
+For the other, use a singular value decomposition to reduce to rank-one test inputs $|u\rangle\langle v|$ with unit vectors.
+Each vector comes from the normalized maximally entangled vector by a reference-side operator of Hilbert--Schmidt norm $\sqrt D$.
+Multiplication on the two sides gives the factor $D$.
+The two reference ranges together have dimension at most $2D$, so this ancilla size suffices for the supremum.
+This proves \eq{eq:approx}.
+\end{proof}
+
+\begin{corollary}\label{cor:distance}
+The common diamond distance to $F,A,L,C$ is uniformly computable.
+The promise of distance zero or at least a positive computable $\epsilon_0(x)$ is decidable, including for varying dimensions.
+\end{corollary}
+\begin{proof}
+Density gives the common distance.
+For rational error tolerance $\epsilon>0$ put $\eta=\min(1,\epsilon/(2D))$.
+By bisection in $[0,2]$ obtain a rational enclosure $[l,u]$ of the distance to $F_R$ of width at most $\epsilon/2$.
+At each comparison quantify over the compressed tree and seed of \prop{prop:width} and all unit vector pairs of \eq{eq:diamond}.
+The trace norm is expressed by the trace of the positive square root of $X^*X$.
+This is real quantifier elimination in finitely many variables.
+By \eq{eq:approx} the interval
+\[
+ [\max(0,l-D\eta),u]
+\]
+encloses the desired distance with width at most $\epsilon$.
+
+For the promise, find a positive rational lower bound on $\epsilon_0(x)$ and request a strictly narrower interval.
+Test whether it contains zero.
+In particular, no undecidable source language, such as the halting problem, can reduce to this promise problem by a total computable promise-preserving reduction.
+There is no claim of an efficient implementation of the decision procedure.
+\end{proof}
+
+\paragraph{Two inverse questions.}
+Fix the common hard signature and an effective binary encoding.
+Let $B_F(n)$ be the largest minimum exact depth among members of $F$ of length at most $n$.
+For inputs of length at most $n$ outside $C$, let $B_C(n)$ be the largest first index $j\ge0$ at which the preceding enclosure of width at most $2^{-j}$ has a positive lower endpoint.
+Fix the bisection convention and use zero for empty maxima.
+Both functions have Turing degree exactly $\mathbf 0'$.
+A halting oracle decides the membership filters by \thm{thm:finite}, after which finite searches find the maxima.
+Conversely any total majorant of $B_F$ decides $F$ by a bounded-depth test.
+A majorant of $B_C$ decides $C$ by checking \emph{all} precisions through the bound, since the enclosures need not be nested.
+Thus any such majorant computes $\mathbf 0'$.
+The latter obstruction concerns the precision needed to recognize positivity of a computable distance.
+
+\section{An exact positive threshold}\label{sec:threshold}
+
+The distance algorithm leaves open equality to a prescribed number.
+We reduce closure to equality at any rational interior threshold.
+The construction makes the lower bound rigid enough to recover a channel on the whole input, including inputs entangled with a reference.
+
+\begin{theorem}\label{thm:threshold}
+For each fixed rational $0<a<2$, deciding $\dist_\diamond(\Psi,C)=a$ or $\dist_\diamond(\Psi,C)\le a$ is $\Pi^0_1$-complete.
+The comparison $\dist_\diamond(\Psi,C)>a$ is $\Sigma^0_1$-complete.
+The reductions have fixed dimensions for each $a$ and use entangled outputs.
+\end{theorem}
+
+\begin{proof}
+Choose an integer $h\ge2$ with $2(1-1/h)>a$ and set $p=a/[2(1-1/h)]$.
+For a square bipartite channel $\Phi$, let $\Xi(\Phi)$ have two locally copied flags.
+With probability $1-p$ apply $\Phi$ and append local zeros.
+With probability $p$ return the input unchanged and append the maximally entangled density
+$\Omega_h=h^{-1}\sum_{i,j}|ii\rangle\langle jj|$.
+This preserves rationality. We show
+\begin{equation}\label{eq:threshold}
+ \dist_\diamond(\Xi(\Phi),C)\ge a,\qquad
+ \dist_\diamond(\Xi(\Phi),C)=a\ \Longleftrightarrow\ \Phi\in C .
+\end{equation}
+
+If $\Phi\in C$, replace $\Omega_h$ by the publicly preparable
+$h^{-1}\sum_i |ii\rangle\langle ii|$.
+The difference has eigenvalue $1-1/h$ on the entangled ray and $-1/h$ on the other $h-1$ diagonal directions.
+Tensoring with the identity channel gives diamond error $2p(1-1/h)=a$.
+
+For the lower bound take a nearest channel in the compact set $C$.
+Read Alice's flag, broadcast it and rewrite both flags.
+This operation preserves $C$, fixes the target and cannot increase the error.
+Let $Y$ be the candidate's normalized Choi block on the identity flag, $s=\Tr Y$, and $P=J_{\id}\otimes\Omega_h$.
+The identity Choi state is a pure product across laboratories.
+Separability and the largest squared Schmidt coefficient of $P$ imply $\Tr(PY)\le s/h$.
+The trace discrepancy on the other flag costs at least $|p-s|$.
+Testing the identity block against $2P-I$ gives the lower bound
+\[
+ |p-s|+p+s-2\Tr(PY)\ \ge\ |p-s|+p+s-2s/h .
+\]
+Subtracting $a$ from the right side gives
+\[
+ \begin{cases}
+ 2(p-s)/h,&s\le p,\\
+ 2(s-p)(1-1/h),&s\ge p .
+ \end{cases}
+\]
+Thus equality forces $s=p$, exact agreement on the other block, and $\Tr(PY)=p/h$.
+
+Decompose $Y$ into weighted unit pure product states.
+In each summand project the two local vectors onto their respective identity Choi rays, obtaining ancillary vectors $u,v$.
+Its squared overlap with the target ray is at most
+$\|u\|^2\|v\|^2/h\le1/h$ by Cauchy--Schwarz.
+Saturation of the average requires both projected norms to equal one in every positive summand.
+After discarding ancillas the identity block is therefore precisely $pJ_{\id}$.
+Thus the instrument preserves the input on this outcome, even in the presence of a reference.
+
+We have obtained in $C$ a flagged instrument with maps $(1-p)\Phi$ and $p\,\id$.
+Retry on the identity outcome, stopping after $n$ attempts and returning the input if all have failed.
+For each fixed $n$ this composition lies in $C$, by approximating each use with finite protocols, processing the flags locally and applying contractivity.
+Its channel is $(1-p^n)\Phi+p^n\id$ and has error at most $2p^n$ from $\Phi$.
+Taking the limit gives $\Phi\in C$ and proves \eq{eq:threshold}.
+
+The complements of equality and weak comparison are c.e. by Corollary~\ref{cor:distance}.
+The same reduction from $C$ proves both lower bounds, and complementation gives the strict upper-side comparison.
+No gap is promised on the negative instances.
+\end{proof}
+
+\section{One family for all groupings of the laboratories}\label{sec:group}
+
+A reduction for many parties could leave all but two laboratories idle. Instead we arrange that the same instance works for every nontrivial grouping.
+For $k\ge2$ put a copy of a square bipartite channel $\Phi$ of local dimension $d$ on each directed edge $i\to i+1$ of a cycle.
+The first port is at $i$ and the second at $i+1$, with indices modulo $k$.
+Write $\rv_k(\Phi)$ for the tensor product with the ports so ordered.
+At $k=2$ the two opposite links use distinct ports.
+Each party has square local dimension $d^2$, independent of $k$.
+Real rationality and full separability are preserved, and the construction is invariant under cyclic rotation.
+
+\begin{proposition}\label{prop:group}
+For every partition $\mathcal P$ into at least two nonempty groups with joint operations allowed inside a group, the positive and negative instances of \thm{thm:main} and \thm{thm:finite} transfer simultaneously to $\rv_k(\Phi)$.
+The same holds for the stopping-cost lower bounds of \thm{thm:cost}.
+Writing $F_{\mathcal P}$ for the grouped finite protocols,
+\[
+ \dist_\diamond(\Phi,F)\ \le\
+ \dist_\diamond(\rv_k(\Phi),F_{\mathcal P})\ \le\
+ k\,\dist_\diamond(\Phi,F).
+\]
+\end{proposition}
+
+\begin{proof}
+The cycle contains a link crossing the partition.
+Place its endpoints on opposite sides of a bipartition into unions of whole groups.
+Simulate all within-side actions locally, feed product states to the other ports and discard their outputs.
+This recovers $\Phi$. Fixed preprocessing and discarding preserve the common prefix requirement. For stopping costs, probabilities under a changed input are dominated by a fixed dimension factor.
+Contractivity gives the lower distance bound.
+
+Conversely run disjoint protocols with independent seeds, serializing their actions.
+For $L$ interleave one split per copy per sweep. Identical copies have common truncation depths and their product readouts converge.
+For $A$ a sum of finitely many almost surely finite times is almost surely finite.
+On product probes the stopping times can be independent, so expectations add and exponential moments multiply.
+For a computable tail bound use a union bound over the copies.
+The computable witnesses in the positive cases of \thm{thm:cost} can also be run on separate ports.
+Finally telescope a tensor product of finite approximants, using diamond norm one of every other channel factor.
+This gives the upper bound and transfers closure.
+These arguments concern existence of protocols and do not equate minimum depths.
+\end{proof}
+
+\section{Convergence promised in advance}\label{sec:difference}
+
+Suppose we are told that a single growing protocol converges. How much easier is it to decide if the parties can stop? In \thm{thm:main} an ill-founded tree was necessary even to converge. We give a second construction in which only stopping requires a branch.
+
+Write $D_2(\an)$ for the class of differences $P\setminus Q$ of two lightface analytic sets of integers. Equivalently its complete problem asks, for two tree indices, whether the first tree has a branch and the second has none.
+
+\begin{theorem}\label{thm:diff}
+There is a computable family of real rational separable bipartite channels $\Lambda_e$ of fixed square dimensions with
+\[
+ \Lambda_e\in L\setminus F,\qquad
+ \Lambda_e\in A\ \Longleftrightarrow\ T_e\text{ has a branch}.
+\]
+Thus $A$ remains $\an$-complete under the promise $L\setminus F$.
+Without that extra promise, membership in $L\setminus A$ is $D_2(\an)$-complete, even on real rational separable bipartite inputs of fixed square dimensions in $C\setminus F$.
+\end{theorem}
+
+The graph will have two ways out of its initial vertex. The first begins the computation. The second leads to a new sink using the product-vector obstruction of \sect{sec:gap}. Its output must be fixed in advance, even if the protocol never chooses this route. We design the sink so that the residual construction of \sect{sec:residual} can also supply its entire contribution.
+
+\subsection{A sink that requires a limit}
+
+Each party has two real coordinates $(x,y)$. Within the sink let
+\[
+ q=3/4,\quad d=5/4,\quad \delta=1-q^2,\quad
+ a(t)=(1,dt)^{\mathsf T},\quad b(t)=(1,t,t^2)^{\mathsf T},\quad
+ B(t)=1+t^2+t^4 .
+\]
+On a unit vector $u$ with two coordinates define $(x,y)=(1,|u_1|^2)$, indexing from zero. On a unit vector $v$ with three coordinates use $(x,y)=(|v_1|^2+|v_2|^2,|v_2|^2)$. These rules extend affinely to densities. Put
+\[
+ P(t)=\big((t^2+t^4)/B(t),t^4/B(t)\big),\qquad P_* = P(1/2)=(5/21,1/21).
+\]
+The sink has three labels. One is the pair of origins. For the other two, admit product densities supported on the respective subspaces
+\[
+ \operatorname{span}\{a(t)\otimes b(t)\},\qquad
+ \operatorname{span}\{b(qt)\otimes a(t)\},
+ \qquad t=\tfrac12 q^j,\quad j\ge0 .
+\]
+The coordinates are read from the local densities by the rules above.
+
+At these last two labels $x_A+x_B\ge1$. At \emph{all} three labels $y_A,y_B$ are nonnegative and vanish together. Indeed, ordering the two-dimensional factor first, every product vector in the relevant span satisfies
+\[
+ c u_1v_0=d u_0v_1,\qquad c u_1v_1=d u_0v_2
+\]
+with $c=1$ or $q$. For nonzero factors these equations give $u_1=0$ exactly when $v_2=0$. Spectral decomposition proves the assertion for densities.
+
+Starting both parties at $P_*$, a convergent process uses the identity
+\[
+ B(t)=\delta t^2\|a(t)\|^2+B(qt).
+\]
+The same identity holds with each term multiplied by its pair of coordinates, respectively $P(t)$, the pair for normalized $a(t)$, and $P(qt)$. This follows from $\delta d^2=1-q^4$. Alice splits by this rule and Bob does likewise on continuation. Their exits give the two designated vectors. The probability of reaching the cycle at $t$ is $B(t)^2/B(1/2)^2$ by telescoping. The live positions tend to the pair of origins with mass $1/B(1/2)^2=256/441$.
+
+In contrast, in a stopped process each finite conditional value of $y$ is the conditional expectation of its terminal value. If the terminal zeros coincide, so do the finite zeros. As only one party changes at a time, neither coordinate can first reach zero at a finite time. Yet the expected sum of the two $x$ coordinates at the sink would be $10/21$, forcing positive mass at the pair of origins. We next ensure that this argument works even if the protocol enters the sink with a random position.
+
+\subsection{The extra choice}
+
+Add a new start vertex $s'$ with an initial tag $h'$ and just two outgoing edges, $f$ to the old start and $g$ to the new sink. Use $f$ in place of the old initial tag throughout the old graph, including its list at $B$. Denote its original initial Alice point by $P_f$ and the pure mass on $h'$ by $P'$. Use a new Alice block on $g$ with mass and two coordinates, and two extra Bob coordinates. These record displacements from $P_*$ on each side. They are zero on all old data. Write $P_g$ for pure mass on $g$ with zero displacements.
+The new root is $(P',e_{s'})$ with all auxiliary Bob coordinates zero. Its vertex list consists of
+\[
+ 2P'-P_f,\qquad 2P'-P_g .
+\]
+The two edge tests have the usual Bob positions $2e_{s'}-e_j$ with zero auxiliary entries and the respective single Alice points $P_f,P_g$. At the new sink the vertex coordinate is its basis vector, Alice has mass one on $g$, and the three labels above specify the displacements from $P_*$. The old odd coordinates vanish there.
+
+Either route can be chosen by splitting Alice equally between the corresponding list point and the edge point, then splitting Bob equally between the test and the successor. The new sink route gives convergence unconditionally. The old route gives almost sure termination if there is a branch.
+
+Conversely take a graph process that stops almost surely at the allowed pairs. The incidence equations \eq{eq:inc} hold, with the new Bob displacements confined to $g$ just as the old odd coordinates were confined to $\ell$. Thus the orientation and balance proofs of Lemmas~\ref{lem:line} and \ref{lem:exit} apply at $s'$. The new sink has only an incoming edge, so after crossing to it only its own terminals occur. The initial tag forces total list weight $1/2$. Each crossing has the same weight as its test, and the two crossings together have weight $1/4$.
+
+Let $T$ be the terminal time and let $\sigma$ be the time of crossing on $f$ or infinity otherwise, as in \eq{eq:sigma}. Stop at $T\wedge\sigma$, retaining the entire continuation on $g$. At every outcome outside the new sink both displacements on both sides end at zero. Add the constant $P_*$ to each local displacement pair throughout, even off $g$. The resulting terminal $y$ coordinates are nonnegative and vanish together, including off the sink. Since the two $y$ coordinates start positive and can vanish only together, the origin label is excluded. If the new sink had positive mass, the conditional mean of $x_A+x_B$ there would be $10/21$ by subtraction of the off-sink contribution. Every remaining sink label has sum at least one. This contradiction forces all crossing mass onto $f$.
+
+The $f$ crossing has Alice mean $P_f$ by its singleton test, with Bob fixed at the old start. All subsequent terminals belong to the old graph. Indeed $\beta_{s'}=0$ at the old start, and $\beta_{s'}$ is nonnegative on every terminal since $s'$ has no incoming edge. It stays zero. The new sink coordinate is then nonnegative at the remaining terminals and starts at zero as well. All extra coordinates vanish by conditioning on the old terminal set. Averaging the continuations by \lem{lem:bary} now gives the old start. Hence a branch is necessary and bounded depth is impossible by \prop{prop:extract}.
+
+\subsection{Prescribing the new blocks}
+
+Use the encoding of \sect{sec:channel} with the enlarged payloads and their new centers. For the two vector labels implement the affine coordinate maps on local densities by the isometries of \lem{lem:support} on \emph{both} sides. The image of every density lies inside the chosen simplex, since the displacements are bounded by one. Thus the effects are rational and positive. At most three input coordinates per isometry suffice. Allow $4rD_A$ and $12D_B$ local output dimensions before flags, since the Bob factor can now have rank three. These local isometries preserve the product-vector test on their joint image.
+
+For the two labels prescribe the trace-one normalizations of the following matrices, transported through the corresponding isometries.
+\begin{equation}\label{eq:escape}
+ \sum_{j\ge0}\frac{\delta t^2}{B(1/2)^2}[a(t)\otimes b(t)],\qquad
+ \sum_{j\ge0}\frac{\delta t^2}{B(1/2)^2}[b(qt)\otimes a(t)],
+ \qquad t=\tfrac12 q^j .
+\end{equation}
+Here $[u]=uu^*$ as in \sect{sec:gap}. The unnormalized terms include the probabilities of reaching the cycle and taking that exit, conditional on the new sink route after entry. The matrices are separable and rational by geometric summation. Their ranges are precisely the stated spans. The origin label and all other new point labels use ordinary point purifications. At truncation on the surviving path read out the origin flag with local extensions tending to the origin purifications, possible by continuity as in \prop{prop:arity}. Thus the mean readouts converge to the prescribed sink law.
+
+For clarity, two changes to the completion in \sect{sec:residual} are needed.
+First, for a separable prescribed density $\Theta_j$ let $L^j$ be the \emph{mean} of the outer products of the payload barycentric vectors in a product decomposition. For payload indices $l,k$ the inverse of \eq{eq:encode} gives
+\[
+ G_{i,l}=2D_i|l\rangle\langle l|+(\Gamma_l(r_i)-2)I,\qquad
+ L^j_{lk}=\Tr\big((G_{A,l}\otimes G_{B,k})\Tr_{\rm out}\Theta_j\big).
+\]
+Thus the array is rational and independent of the decomposition. Every entry is still at least $1/(4pq)$. Thus \eq{eq:arrays}--\eq{eq:flags} are rational with the same normalization and positivity proof. Here $p,q$ again refer to the simplex sizes.
+
+Second, on each of the two vector labels the contribution $Z_j$ of our chosen graph process is either zero or a scalar multiple of $\Theta_j$ of trace at most one, by \eq{eq:escape}. Hence $Y_j=\tau_0\Theta_j-\rho Z_j$ is separable. All other residuals are products as before. Take a finite product decomposition of each such separable residual by compact convexification. Use each term with its own trace as a separate proposal with the original flag. Each product is supported on that flag's range by positivity. The sum in \eq{eq:residual} now runs over these terms. Its value is unchanged by preservation of the joint barycentric tensor up to and including the limit. The same proposal probabilities therefore complete every block. Computable selection of a decomposition is unnecessary.
+
+The two-hit argument of Lemmas~\ref{lem:limits} and \ref{lem:hits} applies without change to these supports. Only the new initial list uses $h'$, and no such point equals $P'$. In particular a terminating implementation gives a terminating graph process after a finite hit, and a bounded one preserves a finite depth bound. Padding as in \sect{sec:promise} gives the claimed family $\Lambda_e$.
+
+\begin{proof}[Completion of the proof of \thm{thm:diff}]
+For two trees use $\Phi_i\otimes\Lambda_e$ with each laboratory holding its two ports. Both $A$ and $L$ are preserved by products and reflected by either factor. Indeed one may run independently and interleave, using full-sequence convergence from \prop{prop:arity} for $L$, or feed a product input to the unused ports and discard their outputs. The product belongs to $C\setminus F$ by independent approximation and recovery of $\Phi_i$. It belongs to $L\setminus A$ exactly when $T_i$ has a branch and $T_e$ does not. The matching upper bound follows from \lem{lem:law}. In particular the difference problem is neither analytic nor coanalytic, since either of the two tree indices can be fixed to make the other test decisive.
+\end{proof}
+
+\section{Classical outputs and public measurements}\label{sec:classical}
+
+\subsection{Local changes of output type}
+
+An output can be classical in two senses. Each laboratory can receive its own outcome, or both can receive a common answer. This distinction matters when reading a protocol that could have continued.
+
+\begin{corollary}\label{cor:measurement}
+The classifications of $A,L$, hyperarithmetic schedules and $L\setminus A$ in Theorems~\ref{thm:main}, \ref{thm:rate} and \ref{thm:diff} hold with local classical outputs. Theorems~\ref{thm:main} and \ref{thm:rate} hold also for finite positive operator valued measures (POVMs) with a public answer, with the measurement channel as target. Input dimensions and outcome counts are fixed in each reduction.
+\end{corollary}
+
+\begin{proof}
+Use the reversible change of output type of Schmid, Rosset and Buscemi \cite[Thm.~1, Fig.~4]{SRB}. Their setting is shared randomness without communication. The reversibility argument uses only local operations and applies also to signalling channels.
+
+Pad the outputs to powers of two by coordinate isometries. Supply each laboratory with an extra quantum input of its padded output dimension. On each output qubit and its matching new input qubit measure in the Bell basis, recording the local results. Denote this channel by $\mathcal M(\Phi)$. Its entries are real rational for real rational $\Phi$, since the Bell projectors are. Separable channels give separable measurements.
+To recover $\Phi$, each party supplies the extra inputs as halves of locally prepared Bell pairs, then corrects the other halves using its own outcomes and removes the padding. Indeed contraction with the Bell bra $\langle\Omega|(I\otimes U^*)$ sends an input vector to $\overline U$ times that vector divided by two, for real Pauli representatives $U\in\{I,X,Z,XZ\}$ and normalized Bell vector $\Omega$. Local correction inverts this on every outcome, also with an external reference.
+
+Both transformations are local input and output processing with private memory. A change of the input probe preserves null events by the dimension bound of \sect{sec:model}. They preserve the splits at all depths and are contractive for diamond error. This transfers the promises, including the schedule comparison by \eq{eq:diamond}.
+
+For a public POVM make two copies of the full pair of results, one in each laboratory. The inverse is still local. In the forward direction a terminating protocol can append the two broadcasts at its stopping time, and a finite approximation can append them at its last depth. Thus the positive witnesses and the promise in \thm{thm:main} transfer. For \thm{thm:rate}, a hyperarithmetic branch gives a terminating protocol with a hyperarithmetic tail bound by \lem{lem:bounded}. The added broadcasts cost at most two steps. Conversely any successful schedule transfers by the local inverse. This proves both the exceptional instance and the promised lower bound.
+
+Finally a copied answer can be taken to be public in the history itself. Dephase both outputs. At any truncation, conditional on the public history, the two answers are independent on the probes. If their disagreement probability is $\epsilon$, Alice's most likely answer has probability at least $1-\epsilon$. Both answers equal it with probability at least $1-2\epsilon$. Replacing both by this public choice changes the conditional Choi state by at most $4\epsilon$ in trace norm, by summing the positive blocks whose labels change. Mean disagreement is at most half the trace error from the copied target. Thus convergence and existence of a hyperarithmetic schedule are preserved, and the replacement is exact at termination. The broadcasts in this construction occur on actual exits, so no alternative truncation modifies a continuing branch.
+\end{proof}
+
+\subsection{A public answer on the infinite path}
+
+\begin{proposition}\label{prop:public}
+The two assertions of \thm{thm:diff} hold for finite POVMs with a public answer. In particular the difference problem is $D_2(\an)$-complete even for real rational separable POVMs with fixed input dimensions and a fixed number of outcomes in $C\setminus F$.
+\end{proposition}
+
+\begin{proof}
+The remaining difficulty is the path in the new sink which continues forever with positive probability. A Bell measurement followed by a broadcast on that path would consume a register needed for continuation. We change the encoding so that the limiting flag on this path requires no quantum output. Its reference must still determine the pair of origins for the converse.
+
+\smallskip\noindent\emph{Making the origin a vertex.}
+Work on either local payload space in \sect{sec:difference}. Write $o$ for the new sink origin, $u$ for the initial payload and $m$ for the number of simplex vertices. Let $x$ denote $5/21$ plus the local first displacement. On all new sink data this is the coordinate $x$ from the sink. Elsewhere it equals $x_*=5/21$. On graph data and forward graph positions before residual completion,
+\[
+ 0\le x\le1,\qquad \|a-o\|_\infty\le C x(a)
+\]
+with a computable uniform constant. Indeed at the sink only $x,y$ vary and $0\le y\le x$. Elsewhere the coordinates are uniformly bounded and $x=x_*$. These bounds include arbitrary local densities in the two vector encodings.
+
+Use a rational affine coordinate system $x,z_1,\ldots,z_{m-2}$ vanishing at $o$, with $z_i(u)=0$. To obtain it, keep $x$ and subtract the appropriate multiple of $x$ from each remaining translated coordinate. Put $z_{m-1}=-\sum_{i<m-1}z_i$. For a sufficiently small fixed rational $\epsilon>0$ take the barycentric coordinates
+\[
+ 1-x/2,\qquad x/(2(m-1))+\epsilon z_j,\quad 1\le j\le m-1 .
+\]
+The bound above permits all the last coordinates to be at least $x/(4(m-1))$. This map is invertible on the affine span. The origin is the first vertex. The first root weight is $37/42$, and each remaining weight is $5/(42(m-1))$, independently of the instance. The coefficients of the coordinate change are uniformly bounded since $x_*$ is fixed and $u$ is uniformly bounded.
+
+\smallskip\noindent\emph{Weights and references.}
+Let $a_l,b_k$ be the two vectors of root payload weights, with minima $m_A,m_B$, and set $w=m_A m_B$. With $M_0$ the number of graph labels, use \eq{eq:arrays}--\eq{eq:flags} with
+\[
+ R_{lk}=a_l b_k,\qquad \tau_0=w/(16M_0),\qquad
+ \rho=\tau_0 w/(16r),\qquad \lambda=4\rho .
+\]
+A list point at the new start has every payload weight at least half the corresponding minimum on both sides. Thus $B_{lk}\ge\tau_0w/4-\rho>0$ and $2B_{lk}\le w/8$, giving $S_{lk}>0$. The normalization computation in \prop{prop:channel} replaces $1/p,1/q$ by $a_l,b_k$. In the residual proposals use success probabilities $m_A,m_B$. The fallback on Alice's side has barycentric vector $(a-m_A\gamma)/(1-m_A)$ for proposed vector $\gamma$, and likewise for Bob. Retain joint successes with probability $2s_0/((1-\lambda)w)<1$. This gives the same unconditional proposal masses as before.
+
+Instead of \eq{eq:encode}, partition each local reference basis into blocks indexed by the full simplex, including its apex. Choose their sizes proportional to the \emph{full} root weights, using a common denominator for that party. These fixed integer sizes give the local input dimensions. Encode a full vector by distributing each of its weights uniformly over its block on the diagonal. The root is maximally mixed. Recover each weight by the trace on the block, including on arbitrary intermediate states. In particular block projections now play the role of the observables $G_{i,l}$ in \sect{sec:difference}. The rational isometries of \lem{lem:support} still apply, allowing zero effects.
+
+For the origin flag alone take the local normalized identity on the first payload block tensor the fixed pure output $|0\rangle\langle0|$, with no purification of the reference. Every state supported there gives the origin under the inverse map. On this flag $Z_j$ is still zero or a scalar multiple of $\Theta_j$, so the residual proof still works. The two-hit argument and the stopping obstruction are unchanged. On the surviving path one can simply output this flag and the fixed local states at truncation. The encoded references tend to the desired normalized block identities.
+
+\smallskip\noindent\emph{Reading the answer.}
+Before any square padding, retain the common flag of this modified channel. On every flag except the origin, perform the local Bell measurements on the remaining outputs with the extra inputs, and include both results in the public answer. On the origin flag discard the extra inputs and return just that flag. The local inverse uses the same corrections as before, preparing the fixed outputs on the origin flag. In that block the original map already discards the input after selecting the outcome. Thus the inverse recovers the full channel, including its action on entangled inputs.
+
+All finite exits in the forward protocols can append the broadcasts. On the path still live in the new sink the truncation answer is the origin flag, known from the public history alone. Any exits awaiting their broadcasts at depth $n$ have vanishing mass as $n\to\infty$, since each completed exit needs only finitely many extra steps. This yields a single convergent public protocol on every instance, and a terminating one when the tree has a branch. The local inverse excludes finite implementation and gives the converse for termination.
+
+Finally pair this measurement with the public measurement for $\Phi_i$ from Corollary~\ref{cor:measurement}. If $T_i$ has a branch its terminating protocol can be interleaved with the convergent one, reading the pair of answers. If not, convergence is excluded by recovery of $\Phi_i$. Termination requires both trees to have branches. The product therefore gives the same difference reduction as in \thm{thm:diff}.
+\end{proof}
+
+\subsection{An example with nine public answers}\label{sec:nine}
+
+The sink also gives a small example without the graph. We describe a real rational separable POVM in $L\setminus A$ on two qutrits. We specify its effects by the unnormalized reference states on the probes. For a pair of qutrits the effect is nine times the transpose of that state.
+
+Use $a(t),b(t),B(t),d,\delta$ and the ratio $q=3/4$ of the new sink, but start at $t=1$. Use as local live reference
+\[
+ B(t)^{-1}\operatorname{diag}(1,t^2,t^4).
+\]
+It starts at $I/3$. Embed $a(t)$ in the last two coordinates. The identity for $B(t)$ holds entrywise for the unnormalized diagonals. Thus the same alternating splits work, now with diagonal states. The path that never exits has probability $1/9$ and gives the first public answer, with limiting references both $|0\rangle\langle0|$. At truncation use this answer if still live or waiting for the sign broadcasts.
+
+On either exit split each diagonal into pure vectors by independent uniform signs. In the order with the two-coordinate factor first, the vectors before normalization are
+\[
+ (1,\alpha dt),\qquad (1,\beta ct,\gamma c^2t^2),
+ \qquad \alpha,\beta,\gamma\in\{-1,1\},
+\]
+with $c=1$ at Alice's exit and $c=q$ at Bob's. Broadcast the signs and record only the exit type and the two signs $\alpha\beta,\alpha\beta\gamma$. These give eight more answers. For each of the eight, sum the corresponding outer products of the unnormalized tensor vectors over $t=q^j$, $j\ge0$, and the sign triples giving that answer, with weight $\delta t^2/(8B(1)^2)$ per term. These are rational matrices by geometric summation. Their sum with the first block is $I/9$ by the splits. The bounded delay for sign broadcasts does not affect convergence.
+
+For a recorded sign pair $(r,s)$, put the two-dimensional factor first and index that factor from zero within its plane. Every product vector in the range of the corresponding block satisfies
+\[
+ c u_1v_0=r d u_0v_1,\qquad c u_1v_1=s d u_0v_2 .
+\]
+Indeed each generating vector satisfies these linear relations on tensor entries. As in \sect{sec:difference} they force the last-coordinate probabilities to vanish together on every supported product state. The same is true of the first answer. At termination these probabilities cannot reach zero from $1/3$ by the one-party martingale argument. The first answer, however, must occur with probability $1/9$ and gives both zeros. Thus no almost surely terminating implementation exists.
+
+\subsection{Why this obstruction uses rank four}
+
+The eight exit effects have rank four. For a fixed sign triple the unnormalized vector has four nonzero polynomial coefficients of degrees zero through three, on disjoint coordinate sets. Interpolation gives rank at least four. The two independent signed equations in a six-dimensional space give the reverse inequality. The following bound concerns the simultaneous-zero argument only.
+
+\begin{proposition}\label{prop:rank}
+Suppose a finite bipartite POVM with effects $M_j$ belongs to $L$, and each effect has rank at most three. Let $P,Q$ be nonzero positive semidefinite local observables on the references. Suppose that on every unit product vector $u\otimes v$ in any $\ran M_j^{\mathsf T}$,
+\[
+ \langle u,Pu\rangle=0\quad\Longleftrightarrow\quad\langle v,Qv\rangle=0 .
+\]
+Then no nonzero effect has transposed range contained in $\ker P\otimes\ker Q$.
+\end{proposition}
+\begin{proof}
+Write $x,y$ for the two expectations. We show that $c x\le y\le C x$ on these products for some $0<c\le C<\infty$.
+Work in one range and take the span of its product vectors. Choose a basis of product vectors for this span, of size at most three. If one local factor is fixed up to scale, comparability follows by compactness and the common zeros. If the basis factors on one side are linearly independent, every product in the span uses only basis elements whose opposite factors are parallel, by applying the dual basis. This gives a finite union of the previous cases.
+
+It remains to treat three basis vectors with both local spans of dimension two. Their span is a hyperplane, so the product condition is $u^{\mathsf T}Hv=0$ for a nonzero two-by-two matrix $H$. At rank one this again fixes one factor or the other. At rank two, $v$ is proportional to $Du$ for an invertible linear map $D$, by taking a perpendicular vector for the bilinear form. On these local spaces the compressions of $P$ and $D^*QD$ have the same kernel. They are comparable on its orthogonal complement, and $\|Du\|$ is bounded above and away from zero for unit $u$. This proves the bounds, also for supported product densities by spectral decomposition.
+
+Let $X_n,Y_n$ be the observable values on the two references. A weak limit of the joint laws of references and readouts as in \prop{prop:arity} assigns the limiting references to the above ranges. Indeed the two output labels agree and are conditionally deterministic for each product in the limit, and their block means are $M_j^{\mathsf T}$ divided by the joint input dimension. Positivity gives the support assertion. Thus $c X_\infty\le Y_\infty\le C X_\infty$. By the martingale property for each coordinate and their product,
+\[
+ c\,\E[X_\infty^2\mid\F_n]\le X_nY_n\le C X_n^2 .
+\]
+Both conditional means stay positive at every finite time by simultaneous vanishing and the one-actor rule. Conditional Cauchy--Schwarz therefore gives
+$\Pw(X_\infty>0\mid\F_n)\ge c/C$.
+The left side converges to the event indicator, so $X_\infty>0$ almost surely. A nonzero effect in the stated kernel would assign positive probability to zero.
+\end{proof}
+
+The example of \sect{sec:nine} realizes the obstruction with $P=Q=|2\rangle\langle2|$. The argument gives no general equivalence of $A$ and $L$ for effects of rank at most three.
+
+\section{Scope and finite checks}\label{sec:checks}
+
+The hardness of deciding $A$ persists even after convergence on one tree is guaranteed.
+After padding to a common signature every inclusion $F\subsetneq A\subsetneq L\subsetneq C\subsetneq S$ is strict. For the separation of the two infinite models, \thm{thm:gap} needs only qubit inputs and outputs over $\Q(i)$, or three output levels per party over $\Q$. These small examples do not settle the minimum dimensions for the decision lower bounds.
+The distinction between one compatible process and independent trees is quantified by \thm{thm:rate} even on an instance for which almost sure termination is possible.
+
+The accompanying \texttt{verify.py} checks rational identities in the constructions. For both instances of \eq{eq:small} it sums the two exit series entrywise, checks the coefficient ranks, the full Choi rank and the joint reference, and tests the split and vector formulas at sample parameters. The obstruction to almost sure termination uses the analytic range argument. For \eq{eq:escape} the script checks the two auxiliary matrices, their ranges and the joint coordinate moments before the local isometries. It also checks all nine reference blocks of the qutrit example, including the signed range equations and normalization.
+
+For the side test it checks the terminal geometry, the growth inequalities on a finite grid, sample trees and a balanced law excluded by the martingale argument. In a one-counter example with a choice, countdown and return, it sums periodic laws exactly, checks unfinished prefixes and reconstructs the residual completion, including the effects defining the rational isometries. Further checks concern variance, growth inequalities, examples of \eq{eq:thin} with small end weights, rounding the stage exponents, smoothing constants, the threshold calculation and crossing links of small cycles.
+
+\begin{samepage}The one-counter example illustrates the channel construction. It does not implement a universal interpreter. The script does not decide real feasibility or extract a branch. The assertions about infinite trees, compactness, hyperarithmetic witnesses, the recurrence in \prop{prop:moments}, the public measurement reductions and uniform error bounds rest on the proofs above.\end{samepage}
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\bibitem{AH}
+R.~J. Aumann and S. Hart.
+Bi-convexity and bi-martingales.
+\emph{Israel Journal of Mathematics} \textbf{54}(2), 159--180 (1986).
+\doi{10.1007/BF02764940}.
+
+\bibitem{Chang}
+L. Chang, K. Ye, J. Liu, X. Wu, M. Ying and R. Tao.
+A framework for compositional verification of LOCC quantum protocols.
+Preprint (2026). \arxiv{2612.30042}.
+
+\bibitem{CLMOW}
+E. Chitambar, D. Leung, L. Man\v{c}inska, M. Ozols and A. Winter.
+Everything you always wanted to know about LOCC (but were afraid to ask).
+\emph{Communications in Mathematical Physics} \textbf{328}(1), 303--326 (2014).
+\doi{10.1007/s00220-014-1953-9}.
+
+\bibitem{Herald}
+\emph{Exact heralded implementation and round bounds for the closure of LOCC.}
+Preprint (2026). \cfpaper{heralded-closure}.
+
+\bibitem{Diamond}
+\emph{Approximating local quantum instruments in diamond norm with a bounded number of turns.}
+Preprint (2026). \cfpaper{diamond-rates}.
+
+\bibitem{Turns}
+\emph{Exact turn counts and nonsemialgebraic local measurements in fixed dimension.}
+Preprint, 26 December 2026. \cfpaper{locc-turns}.
+
+\bibitem{Fourth}
+\emph{A fourth-power law for local quantum measurements and channels.}
+Preprint, 26 December 2026. \cfpaper{locc-fourth-power}.
+
+\bibitem{CohenRepeat}
+S.~M. Cohen.
+Structure of local quantum operations and classical communication: Finite versus infinite rounds.
+\emph{Physical Review A} \textbf{91}(4), 042106 (2015).
+\doi{10.1103/PhysRevA.91.042106}.
+
+\bibitem{CohenExact}
+S.~M. Cohen.
+General approach to quantum channel impossibility by local operations and classical communication.
+\emph{Physical Review Letters} \textbf{118}(2), 020501 (2017).
+\doi{10.1103/PhysRevLett.118.020501}.
+
+\bibitem{CohenWidth}
+S.~M. Cohen.
+Strong bounds on required resources for quantum channels by local operations and classical communication.
+\emph{Physical Review A} \textbf{100}(4), 042324 (2019).
+\doi{10.1103/PhysRevA.100.042324}.
+
+\bibitem{CohenApprox}
+S.~M. Cohen.
+Asymptotic implementation of multipartite quantum channels and other quantum instruments using local operations and classical communication.
+Preprint (2025). \arxiv{2310.05362}.
+
+\bibitem{DFRfinite}
+DFR.
+Exact finite-round LOCC implementation is undecidable in constant local dimensions.
+Preprint (2026). \doi{10.5281/zenodo.25634536}.
+
+\bibitem{DFRapprox}
+DFR.
+Communication-round bounds for approximating LOCC instruments.
+Preprint (2026). \doi{10.5281/zenodo.25634244}.
+
+\bibitem{Limits}
+\emph{Pure-state conversion at the boundary of LOCC}.
+Preprint, 22 December 2026.
+\href{https://github.com/howtoenter/atg-entanglement/blob/main/paper/limits.pdf}{Manuscript in the \texttt{atg-entanglement} collection}.
+
+\bibitem{LWY}
+D. Leung, A. Winter and N. Yu.
+LOCC protocols with bounded width per round optimize convex functions.
+\emph{Reviews in Mathematical Physics} \textbf{33}(5), 2150013 (2021).
+\doi{10.1142/S0129055X21500136}.
+
+\bibitem{Marker}
+D. Marker.
+\emph{Descriptive Set Theory}, Part II, Effective considerations.
+\href{https://homepages.math.uic.edu/~marker/math512-F13/512_lecture_notes6-7.pdf}{Lecture notes, Chapters 6--7}, Lemma~7.18.
+
+\bibitem{Moschovakis}
+Y.~N. Moschovakis.
+Hyperarithmetical sets.
+In \emph{Martin Davis on Computability, Computational Logic, and Mathematical Foundations}, 107--149 (2016). \doi{10.1007/978-3-319-41842-1_5}.
+\href{https://www.math.ucla.edu/~ynm/papers/hyp.pdf}{Author's text, Theorems 3H.1--3H.2}.
+
+\bibitem{Nielsen}
+M.~A. Nielsen.
+Conditions for a class of entanglement transformations.
+\emph{Physical Review Letters} \textbf{83}(2), 436--439 (1999).
+\doi{10.1103/PhysRevLett.83.436}.
+
+\bibitem{E4}
+Open Quantum Problems.
+\href{https://openquantumproblems.com/p/E4}{E4. Effective membership in LOCC and its closure}.
+
+\bibitem{SRB}
+D. Schmid, D. Rosset and F. Buscemi.
+The type-independent resource theory of local operations and shared randomness.
+\emph{Quantum} \textbf{4}, 262 (2020).
+\doi{10.22331/q-2020-04-30-262}.
+
+\bibitem{Zfinite}
+G. Zyskind.
+Finite private sampling is undecidable.
+Preprint (2026). \hexpaper{2612.03589}.
+
+\bibitem{Zeventual}
+G. Zyskind.
+Undecidability of private randomized two-party computation.
+Preprint (2026). \hexpaper{2612.03590}.
+
+\bibitem{Zhull}
+G. Zyskind.
+A finite set with a nonsemialgebraic rank-one convex hull.
+Preprint (2026). \hexpaper{2612.03925}.
+
+\bibitem{Zstat}
+G. Zyskind.
+Statistical and perfect privacy in two-party sampling.
+Preprint (2026). \hexpaper{2612.03926}.
+
+\bibitem{Zrat}
+G. Zyskind.
+Rational probabilities and the communication cost of private sampling.
+Preprint (2026). \hexpaper{2612.05013}.
+\end{thebibliography}
+\end{document}
