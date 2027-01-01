@@ -1,0 +1,47 @@
+{
+  "title": "Σ¹₁-completeness of exact infinite-round LOCC and depth beyond every hyperarithmetic bound",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-27",
+  "version": "1.0.1",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "First released on 2026-12-27 (v1.0.0 DOI: 10.5281/zenodo.25671648; Concept DOI: 10.5281/zenodo.25671647). Suppose a quantum channel admits arbitrarily accurate finite protocols using local operations and classical communication (LOCC). Deciding whether one protocol implements the channel exactly with almost sure termination, or converges to it along common increasing readout depths, is lightface Σ¹₁-complete even for real rational separable bipartite channels in fixed dimensions with no exact finite protocol. The set of channels admitting convergence without almost sure termination is complete for differences of two lightface analytic sets, and two-qubit channels over Q(i) already separate the models. Encoding trees through positive conditional means yields a family on which a single protocol attains normalized Choi trace errors 2⁻ʲ under a hyperarithmetic depth bound exactly when the tree has a hyperarithmetic branch; deciding existence of such a bound is Π¹₁-complete even when almost sure termination is possible, and one channel defeats every hyperarithmetic schedule while admitting computable finite-protocol bounds for each accuracy. For stopping depth T, finiteness of E[exp(c T^θ)] for some c > 0 defines distinct Σ⁰₂-complete classes as the rational exponent 0 < θ ≤ 1 varies.",
+  "language": "eng",
+  "keywords": [
+    "LOCC",
+    "infinite-round LOCC",
+    "quantum channels",
+    "descriptive set theory",
+    "hyperarithmetic hierarchy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25671648",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/sigma11-completeness-exact-infinite-round-locc",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ]
+}

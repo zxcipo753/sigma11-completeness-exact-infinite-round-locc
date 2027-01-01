@@ -69,6 +69,8 @@ def eye(n):
 
 
 def bilinear(a, b):
+    if len(a) != len(b) or any(len(x) != len(y) for x, y in zip(a, b)):
+        raise ValueError("incompatible matrix sizes")
     return sum(x*y for row, other in zip(a, b) for x, y in zip(row, other))
 
 
@@ -110,7 +112,7 @@ def four(x):
 
 @lru_cache(None)
 def gram(e):
-    """Rational 4r by r factor. Used on every nontrivial POVM effect."""
+    """Rational 4r by r factor for the real symmetric matrices in the fixture."""
     r = len(e)
     rest, rows = e, []
     for i in range(r):
@@ -144,6 +146,8 @@ def vertices(bounds):
 
 
 def interpolate(bounds, z):
+    if len(bounds) != len(z):
+        raise ValueError("incorrect box dimension")
     check(all(a <= x <= b for (a, b), x in zip(bounds, z)), "true guard")
     out = []
     for v in vertices(bounds):
@@ -167,12 +171,16 @@ class Coordinates:
 
     def gamma(self, a):
         d = self.size
+        if len(a) != d:
+            raise ValueError("incorrect payload dimension")
         # Drop the initial tag's mass (or vertex zero on Bob's side).
         t = tuple(F(1, d)+(a[i]-self.origin[i])/self.scale for i in range(1, d))
         return t+(1-sum(t),)
 
     def diag(self, full):
         d = self.size+1
+        if len(full) != d:
+            raise ValueError("incorrect simplex dimension")
         return tuple((2+x-y)/(2*d) for x, y in zip(full, self.root))
 
     def payload(self, a):
@@ -559,6 +567,8 @@ def channel():
     B = Coordinates(program.bob(0), 1, lam/2)
     check(A.diag(A.root) == uniform(p+1) and B.diag(B.root) == uniform(q+1),
           "maximally mixed roots")
+    check((p+1, q+1, count, 2+count+q+p*q) == (86, 18, 224, 1688),
+          "one-counter signature and flag count")
     print("Program: 5 periodic laws, 4 unfinished prefixes,", count, "graph labels", flush=True)
     R = uniform(p*q)
     ca, cb, effects = {}, {}, {}
@@ -573,6 +583,7 @@ def channel():
                   "projector marginal")
         else:
             point_purification(A.payload(a))
+    check(len(effects) == 30, "two endpoint effects per ordinary edge")
     print("Channel: rational point factors and", len(effects), "range isometries", flush=True)
     # No dense global state or array of all corner tensors is allocated.
     # Group rows with the same Bob vector to compute sum_j a_j (x) b_j.
@@ -615,7 +626,7 @@ def channel():
         terms = law.get(key, [])
         weight = sum((w for w, _ in terms), Z)
         y = tau-rho*weight
-        check(y > 0, "residual mass")
+        check(y >= 7*tau/8 > 0, "residual mass margin")
         if key in effects:
             used = matrix(r, lambda i, j: sum(w*s[i][j] for w, s in terms))
             sig = matrix(r, lambda i, j: (tau*program.mix[i][j]-rho*used[i][j])/y)
@@ -634,7 +645,7 @@ def channel():
     check(product_sum(residual) == budget, "residual tensor identity")
     s0 = sum(y for y, a, b in residual)
     keep = 2*s0*p*q/(1-lam)
-    check(0 < keep <= 1 and s0 == tau*count-rho, "thinning probability")
+    check(0 < keep < 1 and s0 == tau*count-rho, "thinning probability")
     uncaught = []
     u_run = (Z,)*q
     for y, a, b in residual:
@@ -1022,12 +1033,41 @@ def check_sink():
 
 
 
+def bell_controls():
+    """Contract the Bell bra on O,B with a fresh pair on B,C, using real Paulis."""
+    paulis = (eye(2), ((Z, ONE), (ONE, Z)), ((ONE, Z), (Z, -ONE)),
+              ((Z, -ONE), (ONE, Z)))
+    # Store sqrt(2) times each Bell vector. The B coordinate is the second index.
+    vectors = [tuple(u[b][o] for o, b in product(range(2), repeat=2)) for u in paulis]
+    check(matrix(4, lambda i, j: HALF*sum(v[i]*v[j] for v in vectors)) == eye(4),
+          "normalized Bell projectors resolve the identity")
+    for u, v in zip(paulis, vectors):
+        # Kraus matrix from O to C before feedback. The two normalizations give 1/2.
+        raw = matrix(2, lambda c, o: HALF*sum(v[2*o+b]*int(b == c) for b in range(2)))
+        check(raw == matrix(2, lambda c, o: HALF*u[c][o]), "Bell contraction order")
+        corrected = matrix(2, lambda i, j: sum(u[c][i]*raw[c][j] for c in range(2)))
+        check(corrected == matrix(2, lambda i, j: HALF*int(i == j)),
+              "transpose correction including XZ")
+        for i, j in product(range(2), repeat=2):
+            check(matrix(2, lambda a, b: corrected[a][i]*corrected[b][j]) ==
+                  matrix(2, lambda a, b: QUARTER*int((a, b) == (i, j))),
+                  "one quarter of each matrix unit, including coherences")
+    # Public defaulting at a readout, including ties and zero-probability outcomes.
+    laws = [(F(i, 4), F(j, 4), F(4-i-j, 4)) for i in range(5) for j in range(5-i)]
+    for p, q in product(laws, repeat=2):
+        a = p.index(max(p))
+        err = ONE-sum(x*y for x, y in zip(p, q))
+        check(p[a] >= 1-err and 1-p[a]*q[a] <= 2*err, "public choice bound")
+    print("Bell readout: four local corrections, matrix units and public choices", flush=True)
+
+
 def nine_answers():
     """Exact normalized reference blocks of the public qutrit example."""
     q, d = F(3, 4), F(5, 4)
     delta = ONE-q*q
     total = defaultdict(F)
     total[0, 0] = F(1, 9)
+    check(rank(matrix(9, lambda i, j: total[i, j])) == 1, "origin block rank")
     for rev in (False, True):
         c = q if rev else ONE
         for r, s in product((-1, 1), repeat=2):
@@ -1045,14 +1085,17 @@ def nine_answers():
                 check(c*out[6, l] == r*d*out[4, l] and c*out[7, l] == s*d*out[5, l],
                       "signed range equations")
                 check(all(out[k, l] == 0 for k in range(3)), "last two coordinates only")
-            check(rank(matrix(9, lambda k, l: out[k, l])) == 4, "public exit rank")
+            block = matrix(9, lambda k, l: out[k, l])
+            check(block == tuple(zip(*block)) and trace(block) > 0, "symmetric exit block")
+            check(rank(block) == 4, "public exit rank")
             for (k, l), x in out.items():
                 if rev:
                     k, l = 3*(k%3)+k//3, 3*(l%3)+l//3
                 total[k, l] += x
     check(all(total[k, l] == F(k == l, 9) for k, l in product(range(9), repeat=2)),
           "public measurement completeness")
-    print("Qutrit measurement: nine answers, signed ranges and normalization", flush=True)
+    print("Qutrit measurement: ranks 1 and 4 (eight exits), signed ranges and normalization",
+          flush=True)
 
 
 
@@ -1060,6 +1103,7 @@ def main():
     check(os.environ.get('OMP_NUM_THREADS') == '1', "single-thread run")
     small_channel()
     check_sink()
+    bell_controls()
     nine_answers()
     growth_controls()
     thinning_controls()

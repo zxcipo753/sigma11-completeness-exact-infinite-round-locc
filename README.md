@@ -60,4 +60,14 @@ For both small channels the script sums the two exit series exactly in the physi
 
 The one-counter illustration checks five periodic laws and four unfinished prefixes. For repeated choice 3 it reconstructs the residual completion for 224 graph labels and 1,688 matched flags, including the rational factors for 30 range isometries. The local inputs of dimensions 86 and 18 before padding apply only to this illustration.
 
+The Bell checks contract all four real Pauli outcomes with a local Bell pair and verify the corrected map on each qubit matrix unit. The public-answer check tests a finite grid of distributions, including ties and zero weights. Exact elimination gives rank one for the origin block and rank four for each of the eight exit blocks.
+
 The program does not build the full public measurement reduction, simulate a universal interpreter, perform real quantifier elimination, produce the no-schedule channel, or prove any infinite assertion. The martingale, effective selection, stopping, degree and norm arguments are analytic proofs in the paper.
+
+## License
+
+The manuscript (`main.tex` and `main.pdf`) is distributed under CC BY 4.0, and the verification script (`verify.py`) is released under the MIT License (see `LICENSE`).
+
+## Author Contributions and Use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
